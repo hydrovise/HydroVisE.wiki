@@ -1,7 +1,6 @@
 * [HyGIS Wiki](https://github.com/njadid/HyGIS/wiki)
-* [About](https://github.com/njadid/HyGIS/wiki/about)
-* [License](https://github.com/njadid/HyGIS/wiki/license)
-* [Data formats](https://github.com/njadid/HyGIS/wiki/dataformats)
+
+* [Data formats](https://github.com/njadid/HyGIS/wiki/Supported-data-types)
 * [Usage](https://github.com/adriantanasa/github-wiki-sidebar/wiki/Usage)
   * [Tutorial mode](https://github.com/adriantanasa/github-wiki-sidebar/wiki/Usage%3A-Tutorial-mode)
   * [Init mode](https://github.com/adriantanasa/github-wiki-sidebar/wiki/Usage%3A-Init-mode)
@@ -9,3 +8,5 @@
 
       * [Installation](https://github.com/adriantanasa/github-wiki-sidebar/wiki/Installation)
 * [Roadmap](https://github.com/adriantanasa/github-wiki-sidebar/wiki/Roadmap)
+* [About](https://github.com/njadid/HyGIS/wiki/about)
+* [License](https://github.com/njadid/HyGIS/wiki/license)
