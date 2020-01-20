@@ -1,11 +1,12 @@
 # Welcome to the HyGIS wiki page!
 
+This page provides general information about HyGIS.
 
 ## **What is HyGIS?**
 
 HyGIS is a client-side web browser-based software for visualization and analysis of
- environmental data. It is developed to facilitate visualization and basic analysis
-  of environmental data for users with less exposure to web programming languages.
+ environmental data. It is developed to facilitate visualization and basic data evaluations 
+  for users with less exposure to web programming languages.
 
 
 ## **Why is HyGIS developed?**
@@ -17,23 +18,23 @@ for visualizing geospatial data in an interactive environment. The main motivati
 
 ## **Who can benefit the most from HyGIS?**
 
-The potential users of HyGIS are researchers, students, or anyone who are 
+The potential users of HyGIS are researchers, students who are working  or anyone who are 
 interested in visualization and evaluation of their data in a web-based 
 interactive environment. 
 
 
 ## **How to use it?**
 
-In general, **Data preparation**, **Configuration**, 
-and **Deployment** are the three steps needed to use HyGIS. 
+In general, **Data preparation**, **Configuration**, and **Deployment**
+are the three steps needed to use HyGIS.
 
 
 | ![Three-step setup of Hydro-NPOSS](https://github.com/njadid/HyGIS/blob/master/docs/images/3step_resized.PNG) | 
 |:--:| 
 | *Three-step setup of Hydro-NPOSS* |
 
-HyGIS is designed to address some of the visualizations for environmental data.
-It is not designed to cover every problem possible. 
+HyGIS is designed to address some of the visualizations for environmental data but 
+not every possible problem. 
 
 ## **How does HyGIS work?**
 
