@@ -1,6 +1,6 @@
 # Supported data types
 
-HyGIS support visualization of different data types. ist:
+HyGIS support visualization of different data types that are listed in the table below:
 
 <table class="tg">
   <tr>
@@ -72,7 +72,7 @@ The datetime format for the CSV files is **YYYY-MM-DD HH:mm**
 ```
 
 ## Keyhole Markup  Language (KML)
-KML is a file format used to display geographic data in an Earth browser such as Google Earth. KML uses a tag-based structure with nested elements and attributes and is based on the XML standard. All tags are case-sensitive and must appear exactly as they are listed in the [KML Reference](https://developers.google.com/kml/documentation/kmlreference). The Reference indicates which tags are optional. Within a given element, tags must appear in the order shown in the Reference. For a more detailed information on KML files refer to [Google's KML Tutorial](https://developers.google.com/kml/documentation/kml_tut)
+KML is a file format used to display geographic data in an Earth browser such as Google Earth. KML uses a tag-based structure with nested elements and attributes and is based on the XML standard. All tags are case-sensitive and must appear exactly as they are listed in the [KML Reference](https://developers.google.com/kml/documentation/kmlreference). The Reference indicates which tags are optional. Within a given element, tags must appear in the order shown in the Reference. For a more detailed information on KML files refer to [Google's KML Tutorial](https://developers.google.com/kml/documentation/kml_tut).
 ``` xml
 <?xml version="1.0" encoding="UTF-8"?>
 <kml xmlns="http://www.opengis.net/kml/2.2">
@@ -88,7 +88,7 @@ KML is a file format used to display geographic data in an Earth browser such as
 ```
 
 ## KMZ
-A KMZ file is essentially a Zipped KML that consists of a main KML file and zero or more supporting files that are packaged using a Zip utility into one unit, called an archive. The KMZ file can then be stored and emailed as a single entity.[(reference)](https://developers.google.com/kml/documentation/kmzarchives)
+A KMZ file is essentially a Zipped KML that consists of a main KML file and zero or more supporting files that are packaged using a Zip utility into one unit, called an archive. The KMZ file can then be stored and emailed as a single entity [(reference)](https://developers.google.com/kml/documentation/kmzarchives).
 
 
 ## GeoTIFF
