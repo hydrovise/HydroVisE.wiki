@@ -22,10 +22,8 @@ The potential users of HyGIS are researchers, students, or anyone who are intere
 
 **Data preparation**, **Configuration**, and **Deployment** are the three steps needed to use HyGIS. 
 
-<p align="center">
 
 | ![Three-step setup of Hydro-NPOSS](https://github.com/njadid/HyGIS/blob/master/docs/images/3step_resized.PNG) | 
 |:--:| 
 | *Three-step setup of Hydro-NPOSS* |
 
-</p>
