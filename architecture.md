@@ -9,4 +9,4 @@
 
 |![HyGIS workflow](images/data_cubes.png)|
 |:--:|
-| **Space-Time-Variable data cubes implemented in HyGIS** -  |
+| **Space-Time-Variable data cubes implemented in HyGIS** - sss |
