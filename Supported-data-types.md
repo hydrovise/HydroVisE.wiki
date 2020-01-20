@@ -1,5 +1,3 @@
-# Supported data types
-
 HyGIS support visualization of different data types that are listed in the table below:
 
 <table class="tg">
