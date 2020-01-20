@@ -91,4 +91,4 @@ A KMZ file is essentially a Zipped KML that consists of a main KML file and zero
 
 ## GeoTIFF
 
-GeoTIFF is a TIFF image that contains _Geographically Referenced_ (i.e. georeferenced) data. The georeference embedded in this data type allows users or a software to infer additional information about map projection, coordinate systems, ellipsoids, datums, and everything else necessary to establish the exact spatial reference for the GeoTIFF file.
+GeoTIFF is a TIFF image that contains _Geographically Referenced_ (i.e. georeferenced) data. The spatial reference embedded in this data type allows users or a software to infer additional information about map projection, coordinate systems, ellipsoids, datums, and everything else necessary to establish the exact spatial reference for the GeoTIFF file.
