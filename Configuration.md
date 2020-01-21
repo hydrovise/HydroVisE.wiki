@@ -1,4 +1,28 @@
 
+```JSON
+{"fruit":{
+  "apple":{
+    "yellow":{
+      "weight": 4,
+      "unit": "kg",
+      "price": 2,
+      "currency": "USD",
+      "sizeRange": [8, 10],
+      "sizeUnit": "cm",
+      "origin": "USA",
+      "organic": true
+    }
+  },
+  "orange":{
+    "weight": 2,
+    "unit": "pound",
+    "price": 2,
+    "currency": "USD",
+    "origin": "USA",
+    "organic": true
+  }
+}}
+```
 
 ```JSON
 "page":{
