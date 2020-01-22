@@ -37,7 +37,7 @@ In general, **Data preparation**, **Configuration**, and **Deployment** are the 
 
 Users of the source code are strongly encouraged to review these three pages before using the code:
 
-**1.** [**Architecture and workflow**](https://github.com/njadid/HyGIS/wiki/architecture)
+**1.** [**Architecture and workflow**](https://github.com/njadid/HyGIS/wiki/Architecture-and-Workflow)
 
 _Reason: It is important to learn HyGIS rationale before starting to use it. This will save you significant amount of time in future usages._
 
@@ -45,7 +45,7 @@ _Reason: It is important to learn HyGIS rationale before starting to use it. Thi
 
 _Reason: Although the supported data types are among most common data types, there are requirements for data in HyGIS._
 
-**3.** [**Configuration**](https://github.com/njadid/HyGIS/wiki/configuration)
+**3.** [**Configuration**](https://github.com/njadid/HyGIS/wiki/Configuration)
 
 _Reason: HyGIS configuration plays significant role in relating data to functions embedded in HyGIS. Therefore, understanding Configuration is essential in deploying a working HyGIS web application._  
 
