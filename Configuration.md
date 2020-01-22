@@ -1,3 +1,5 @@
+[1link]: [#](#)
+
 HyGIS uses **Config** file for deployment, module interactions, and metadata. Information on this page will help a potential user build their own application using HyGIS by creating a **Config** file.
 
 As mentioned in [**Architecture and Workflow**](https://github.com/njadid/HyGIS/wiki/Architecture-and-Workflow/?target=_blank), control elements are generated dynamically depending on the **Config** file. Therefore, in this page we will first review the **static** components. Thereafter, dynamic components and extension modules are described.
@@ -52,3 +54,14 @@ Each object is described by its name and relevant element in GUI in the table be
 }
 ```
 <span style="display:block;align:center;"><img src="images/configImages/outline_page_title.png" width="500"></span><br>
+[<img src="images/top.png" width="30px">][1link]
+
+## data_part
+
+```JSON
+"page":{
+  "title": "Example HyGIS web-app title"
+}
+```
+<span style="display:block;align:center;"><img src="images/configImages/outline_page_title.png" width="500"></span><br>
+[<img src="images/top.png" width="30px">][1link]
