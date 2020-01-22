@@ -1,10 +1,11 @@
 [1top]: #
+[1configDescr]: #Config-objects-descriptions
 
 HyGIS uses **Config** file for deployment, module interactions, and metadata. Information on this page will help a potential user build their own application using HyGIS by creating a **Config** file.
 
 As mentioned in [**Architecture and Workflow**](https://github.com/njadid/HyGIS/wiki/Architecture-and-Workflow/?target=_blank), control elements are generated dynamically depending on the **Config** file. Therefore, in this page we will first review the **static** components. Thereafter, dynamic components and extension modules are described.
 ___
-
+## Config file structure
 Config file is a nested JSON object structured based on HyGIS components. Parent objects in **Config** file are shown below:
 
 
@@ -25,8 +26,12 @@ Config file is a nested JSON object structured based on HyGIS components. Parent
   "timeSelectorLayout":{},
 }
 ```
-Each object is described by its name and relevant element in GUI in the table below.
+
+## Config Object Summary
 <img src="images/outline_w_numbers.png"><br>
+
+Each object is described by its name and relevant element in GUI in the table below.
+
 
 | ID                 | Description |                                                                              |
 |--------------------|-------------|------------------------------------------------------------------------------|
@@ -64,4 +69,4 @@ Each object is described by its name and relevant element in GUI in the table be
 }
 ```
 <span style="display:block;align:center;"><img src="images/configImages/outline_page_title.png" width="500"></span><br>
-[Back to top][1top]
+[Back to Table 1][#Config-objects-descriptions]
