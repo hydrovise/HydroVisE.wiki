@@ -1,9 +1,19 @@
-HyGIS uses **Config** file for deployment, module interactions, and metadata. It is essentially a JSON file that contains information on the control elements, metadata, visualization styles and others.
+HyGIS uses **Config** file for deployment, module interactions, and metadata. It is essentially a JSON file that contains information on the control elements, metadata, visualization styles and others. For more information on JSON object, please refer to [W3Schools](https://www.w3schools.com/js/js_json_intro.asp).
 
 Information on this page will help a potential user build their own application using HyGIS by creating a **Config** file.
 
+---
 A basic example of JSON file looks like this:
 
+JSON objects can have nested structures
+
+<img src="images/configImages/outline_page_title.png" width="500"><br>
+
+```JSON
+"page":{
+  "title": "HyGIS - Real-Time USGS Streamflow Data Browser"
+}
+```
 
 ```JSON
 "page":{
