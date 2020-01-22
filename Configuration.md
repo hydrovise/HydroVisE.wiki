@@ -28,7 +28,7 @@ Each object is described by its name and relevant element in GUI in the table be
 
 | ID                 | Description |                                                                              |
 |--------------------|-------------|------------------------------------------------------------------------------|
-| [page](##page)               | -           | Custom page title                                                            |
+| [page](#page)               | -           | Custom page title                                                            |
 | data_part          | 1           | Specifies the data organization in data sources                              |
 | traces             | 7           | Time-series data visualization styles                                        |
 | modTrace           | 7           | Extension module for converting the traces from one unit to another          |
