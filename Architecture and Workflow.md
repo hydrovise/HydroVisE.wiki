@@ -101,6 +101,11 @@ Table below describes the functionalities of control elements with reference to 
     <td>Color palette for marker attributes</td>
   </tr>
   <tr>
+    <td>16</td>
+    <td>Color palette</td>
+    <td>Color palette for spatio-temporal map</td>
+  </tr>
+  <tr>
     <td rowspan="4">Map</td>
     <td>5</td>
     <td>Basemap selector</td>
