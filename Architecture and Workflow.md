@@ -15,7 +15,7 @@ Here is a brief description of HyGIS workflow:
 
 _Each element of workflow diagram is described in following sections._
 
-## Config
+## Config file
 
 **Config** is JSON object that has the essential information for deployment of HyGIS instance. The structure of this file and the tags are described in detail in [**Configuration**][29504dca] page.
 ## Initialization
@@ -33,12 +33,98 @@ _Each element of workflow diagram is described in following sections._
 
 Table below describes the functionalities of control elements with reference to their assigned numbers on the **Layout**.
 
+<table>
+  <tr>
+    <th>Category</th>
+    <th>ID</th>
+    <th>Name</th>
+    <th>Description</th>
+  </tr>
+  <tr>
+    <td rowspan="7">Data selection control element</td>
+    <td>1</td>
+    <td>Time partition navigator</td>
+    <td>Navigation over time based on time partitioning of the data cube</td>
+  </tr>
+  <tr>
+    <td>3</td>
+    <td>Marker attribute selector</td>
+    <td>Map marker attribute selector (e.g. performance metrics, flow percentile, etc.)</td>
+  </tr>
+  <tr>
+    <td>4</td>
+    <td>Variable selector</td>
+    <td>Navigation over variable dimension in the data cube</td>
+  </tr>
+  <tr>
+    <td>8</td>
+    <td>Ensemble time-series selector</td>
+    <td>Selection of multiple time-series for a given location and time partition</td>
+  </tr>
+  <tr>
+    <td>9</td>
+    <td>Spatio-temporal timestamp selector</td>
+    <td>Selection of timestamps with available spatio-temporal data</td>
+  </tr>
+  <tr>
+    <td>10</td>
+    <td>Spatio-temporal variable selector</td>
+    <td>A tabulated list for selecting spatio-temporal variable</td>
+  </tr>
+  <tr>
+    <td>11</td>
+    <td>Contextual map inventory</td>
+    <td>A list of contextual map layers and selected spatial data with hide/show options</td>
+  </tr>
+  <tr>
+    <td rowspan="4">Visualization</td>
+    <td>2</td>
+    <td>Time-series plot toggler</td>
+    <td>Hide/show timeseries canvas</td>
+  </tr>
+  <tr>
+    <td>6</td>
+    <td>Map canvas</td>
+    <td>Spatial data are shown in here</td>
+  </tr>
+  <tr>
+    <td>7</td>
+    <td>Time-series canvas</td>
+    <td>Time-series plot container</td>
+  </tr>
+  <tr>
+    <td>14</td>
+    <td>Color palette</td>
+    <td>Color palette for marker attributes</td>
+  </tr>
+  <tr>
+    <td rowspan="4">Map</td>
+    <td>5</td>
+    <td>Basemap selector</td>
+    <td>Leaflet basemap selection</td>
+  </tr>
+  <tr>
+    <td>12</td>
+    <td>Map canvas zoom in/out</td>
+    <td>Map navigation control element</td>
+  </tr>
+  <tr>
+    <td>13</td>
+    <td>Map Printer</td>
+    <td>Downloads a high resolution PNG screen capture of the map and markers</td>
+  </tr>
+  <tr>
+    <td>15</td>
+    <td>Geolocation search</td>
+    <td>Search for places with city name or latitude and longitudes</td>
+  </tr>
+</table>
 
 ## Modules & System State
 
 **Modules** are the JavaScript codes that are used for visualization and analysis of the data from either **File System** or **Data Service**.
 
-## Data Organization
+## Data
 The data for time-series visualizations are using the concept of Space-Time-Variable data cubes. Data cubes are multi-dimensional cubes that can be used to query data for a specific variable at given location and time.
 
 |<span style="display:block;text-align:center;width:400;height:400;">![Space-Time-Variable data cubes implemented in HyGIS](images/hygis_data_cubes.png)</span>|
