@@ -7,6 +7,10 @@ ___
 
 Config file is a nested JSON object structured based on HyGIS components. Parent objects in **Config** file are shown below:
 
+Notes for users:
+- Config file should not have repetitive parent objects.
+- It is recommended to use a text editor other for easier creation of config file (e.g. [Notepad++](https://notepad-plus-plus.org/), [Atom](https://atom.io/)).
+-
 
 ```JSON
 {
@@ -28,40 +32,393 @@ Config file is a nested JSON object structured based on HyGIS components. Parent
 Each object is described by its name and relevant element in GUI in the table below.
 <img src="images/outline_w_numbers.png"><br>
 
-| ID                 | Description |                                                                              |
-|--------------------|-------------|------------------------------------------------------------------------------|
-| [page](#page)               | -           | Custom page title                                                            |
-| data_part          | 1           | Specifies the data organization in data sources                              |
-| traces             | 7           | Time-series data visualization styles                                        |
-| modTrace           | 7           | Extension module for converting the traces from one unit to another          |
-| horizontalGrid     | 7           | Horizontal lines at the time-series plot                                     |
-| mapMarkers         | 6           | Geometry to be shown on the map that contain the time-series                 |
-| controls           | 3,4         | Control elements for navigating in each dimension of the Data cubes          |
-| plotlyLayout       | 7,8         | Time-series plot layout and style                                            |
-| mapLayers          | 11          | Map layers for contextual map inventory                                      |
-| map                | 6           | Leaflet map properties                                                       |
-| customBaseMap      | 6           | Custom basemap as an additional layer to be colored with its attributes      |
-| spatialData        | 9,16        | Spatio-temporal time-series data sources, timestamps and color palette style |
-| timeSelectorLayout | 9,10        | Layout for the spatio-temporal data time selector                            |
-
+| Object name                               | Relevant Element ID(s) in GUI | Description                                                                  |
+|-------------------------------------------|-------------------------------|------------------------------------------------------------------------------|
+| [**page**](#page)                             | -                             | Custom page title                                                            |
+| [**data_part**](#data_part)                   | 1                             | Specifies the data organization in data sources                              |
+| [**traces**](#traces)                         | 7                             | Time-series data visualization styles                                        |
+| [**modTrace**](#modTrace)                     | 7                             | **Extension module** for converting the traces from one unit to another          |
+| [**timeSlider**](#timeSlider)                 | 8                             | **Extension module** for navigating on the ensemble members for in time-series plot                                                                             |
+| [**horizontalGrid**](#horizontalGrid)         | 7                             | **Extension module** for displaying horizontal lines at the time-series plot                                     |
+| [**mapMarkers**](#mapMarkers)                 | 6                             | Geometry to be shown on the map that relates spatial features to time-series data and visualizes the attributes                |
+| [**controls**](#controls)                     | 3,4,5                           | Control elements specifying the list of variables in each dimension of the Data cubes and Leaflet basemap         |
+| [**plotlyLayout**](#plotlyLayout)             | 7,8                           | Time-series plot layout and style                                            |
+| [**mapLayers**](#mapLayers)                   | 11                            | Map layers for contextual map inventory                                      |
+| [**map**](#map)                               | 6                             | Leaflet map properties                                                       |
+| [**customBaseMap**](#customBaseMap)           | 6                             | Custom basemap as an additional layer to be colored with its attributes      |
+| [**spatialData**](#spatialData)               | 9,16                          | **Extension module** for spatio-temporal time-series data sources, timestamps and color palette style |
+| [**timeSelectorLayout**](#timeSelectorLayout) | 9,10                          | Layout for the spatio-temporal data time selector                            |
 ---
 
 ## page
 
+<span style="display:block;align:center;"><img src="images/configImages/outline_page_title.png" width="500"></span>
+
 ```JSON
 "page":{
   "title": "Example HyGIS web-app title"
 }
 ```
-<span style="display:block;align:center;"><img src="images/configImages/outline_page_title.png" width="500"></span><br>
-[<img src="images/top.png" width="30px">][1link]
+<code>NOTE: <br>
+"title" is an element of "page" object which can be referred to as "page.title" </code>
+
+
+[Back to top][1top]
 
 ## data_part
 
+
+<span style="display:block;align:center;"><img src="images/configImages/outline_page_1.png" width="500"></span>
+
+Control element creator for data selection based on the data partitioning provided in this object. The granulation of the data could be by year, month, day. However, the data organization should follow this granulation. For example, if data correspond to 2016,2017, and 2018, then **data_part** will be as follows:
+
 ```JSON
-"page":{
-  "title": "Example HyGIS web-app title"
+"data_part": {
+  "min_val": 2016,
+  "max_val": 2018,
+  "step": 1,
+  "initial": 2016
 }
 ```
-<span style="display:block;align:center;"><img src="images/configImages/outline_page_title.png" width="500"></span><br>
+
+_**Object reference:**_
+
+| Tag name | Type | Description |
+|---------------|---------|------------------------------------|
+| **min_val**   | Integer | Minimum time for time navigation   |
+| **max_val** | Integer | Maximum time for time navigation   |
+| **step**    | Integer | Increment                          |
+| **initial** | Integer | Initial time granulate to be shown |
+
+[Back to top][1top]
+
+## traces
+
+<span style="display:block;align:center;"><img src="images/configImages/outline_page_7.png" width="500"></span>
+
+The **traces** object consists of information on the time-series data. Users can add multiple number of time-series data sources to this object.
+
+```JSON
+"traces": {
+  "t1": {
+    "prod": "mrms_avg",
+    "x_name": "dt",
+    "y_name": "bmean",
+    "modEnabled": 0,
+    "dynamic":  0,
+    "ensemble": 0,
+    "template": {
+       "var": [
+         "yr",
+         "comID"
+       ],
+      "path_format": "./services/read_noaa_gz.php?path=/noaa_nws/forcings/meta_MRMS{0}/avg/{1}.csv"
+    },
+    "style": {
+      "yaxis": "y1",
+      "type": "scattergl",
+      "mode": "lines",
+      "name": "MRMS(Basin Mean)",
+      "line": {
+        "color": "#DF5050"
+      }
+    }
+  }
+}
+```
+_**Object reference:**_
+
+| Tag name | Type | Description |
+|----------|------|-------------|
+| **prod** | String | Product or data source name |
+| **x_name** | String | Column name in data source to be assigned to x-axis |
+| **y_name** | String | Column name in data source to be assigned to y-axis |
+| **modEnabled**   |  Boolean (True,False) | Enables modTraces extension module for converting the provided trace data to another unit using conversion table    |
+| **dynamic** | Boolean | Only default time-series will be shown on the time-series plot and user can add additional time-series from variable control element |
+| **ensemble**   | Boolean | Allows user to select time-series from ensemble of time-series to be visualized   |
+| **template** | Object | Template path for time-series data sources for visualizations - Refer to data sources for more information|
+|**template.var**   |  String Array | Elements of this array are substituted with the curly brackets in the **path_format** for defining data sources (described next)|
+| **template.path_format**   | String  | A string for definition of a data source for the time-series. The string can contain curly brackets containing numbers corresponding to element number of **template.var**|
+| **style**  | Object | Plotly plot style - Refer to [Plotly JavaScript reference](https://plot.ly/javascript/#fundamentals?target=_blank) for more detailed information  |
+| **style.yaxis**   | String  | Multiple Y axes for showing different variables at a given location with different y-axes  |
+| **style.type**, **style.mode**, **style.line** | String | Refer to [Plotly JavaScript plot reference](https://plot.ly/javascript/#fundamentals?target=_blank) for more plot types. For example, style.mode = "marker" will show data points as markers. |
+| **style.line.color**  | String | Hex color for the time-series.  |
+
+[Back to top][1top]
+
+
+### modTraces
+
+<span style="display:block;align:center;"><img src="images/configImages/outline_page_7.png" width="500"></span>
+
+Extension module for converting the original time-series to other units. This module uses a plugin for converting a quantity to another unit. For example, this module converts streamflow at a given streamflow gauge to stage using rating curve information given as a link to data source.
+
+
+_**Object reference:**_
+
+```JSON
+"modTrace": {
+  "modJS": "./applications/plugin/modQ2S.js",
+  "modMethod": "Q2Stage",
+  "modEvnt": "evntQ2Stage",
+  "default": "flw",
+  "mod": {
+    "default": {
+      "button": "Discharge",
+      "pltPath": "yaxis.title",
+      "val": "Q (m3/s)"
+    },
+    "derived": {
+      "button": "Stage",
+      "pltPath": "yaxis.title",
+      "val": "Stage (ft)"
+    }
+  }
+}
+```
+|Tag Name | Type | Description |
+|---|---|---|
+| **modJS** | String | Extension module JavaScript source |
+| **modMethod** | String | The JS function to be used for conversion that has mathematical functions for regressions between original variable and converted variable |
+| **modEvnt** | String|  A function inside **modJS**-defined function that configures plot titles, [horizontalGrid](#horizontalGrid) and shows converted data on the time-series plot.|
+| **default** |  String | Header name for conversion table (CSV) to be used in conversion |
+| **mod.default** |  Object | Module properties |
+| **mod.default.button** | String  | Changes the default button highlight in time-series plot for conversions  |
+| **mod.default.pltPath**  | String  | Pointer to plot object's y-axis title to be modified with the provided **mod.val**  |
+| **mod.default.val**  | String  | String to be substituted in time-series plot Y-axis after conversion  |
+| **mod.derived**  | Object  | Module properties |
+| **mod.derived.button** | String  | Highlights the button that is in use as the current unit for the time-series plot |
+| **mod.derived.pltPath**  | String  | Pointer to plot object's y-axis title to be modified with the provided **mod.val**  |
+| **mod.derived.val**  | String  | Pointer to plot object's y-axis title to be modified with the provided **mod.val**  |
+
+[Back to top][1top]
+
+
+## horizontalGrid
+
+<span style="display:block;align:center;"><img src="images/configImages/outline_page_7.png" width="500"></span>
+
+**horizontalGrid** is an extension module for time-series visualizations that allows user to plot horizontal lines such as thresholds with specified value. Multiple number of lines could be defined using a data source.
+
+```json
+"horizontalGrid": {
+"filename": "./data/sig_stage_flow_usgs.csv",
+"comID": "usgs_id",
+"unit_convert": 0.0283168,
+"style": {
+  "type": "line",
+  "xref": "paper",
+  "x0": 0,
+  "x1": 1,
+  "yref": "y",
+  "y0": 0,
+  "y1": 0,
+  "line": {
+    "color": "gray",
+    "width": 0.75
+  }
+},
+"lines": {
+  "flw_action": {
+    "color": "#ffff00"
+  },
+  "flw_flood": {
+    "color": "#f89500"
+  },
+  "flw_moderate": {
+    "color": "#ff0000"
+  },
+  "flw_major": {
+    "color": "#d836ff"
+  }
+}
+}
+```
+
+_**Object reference:**_
+
+Tag Name  | Type   | Description  
+--|---|--
+**filename**  | String |  Path to the data
+**comID** | String   |  Common Identifier (comID) string for selecting spatial location.  
+**unit_convert**  | float  |  Conversion multiplier for provided data
+**style**  | Object  | Plotly annotation style object. Refer to [Plotly JavaScript Annotations Reference](https://plot.ly/javascript/text-and-annotations/)
+**lines**  |  Object | Object containing the header column names existing in **filename** for plotting horizontal lines in time-series plot
+**lines._headerName_.color**  | String  | Hex color for each horizontal line
+
+[Back to top][1top]
+
+## timeSlider
+
+<span style="display:block;align:center;"><img src="images/configImages/outline_page_8.png" width="500"></span>
+
+**timeSlider** is a control element that allows user to select ensemble members using a slider that can be configured to identify the corresponding time-series data and plotting it on the time-series plot canvas [**_8_**]. An example **timeSlider** object within **Config** file is shown below. Reference table describes each element in this object
+
+```JSON
+"timeSlider": {
+  "min": 0,
+  "max": 119,
+  "step": 1,
+  "value": 0,
+  "label": {
+    "arguments": "v",
+    "body": "return 'Lead time:' + String(v) + 'hrs'"
+  }
+}
+```
+
+
+_**Object reference:**_
+
+Tag Name  | Type   | Description  
+--|---|--
+**min**  | Integer |  Lower bound for value range of the time slider
+**max** | Integer   |  Upper bound for value range of the time slider
+**step**  | Integer  |  Step at which the slider values change
+**value**  | Integer  | The number corresponding to the first member of the ensemble time-series
+**label.arguments**  |  String | Corresponds to the value from sliding event
+**label.body**  | String  | A custom string shown for identifying the selected time-series member from the ensemble   
+
+[Back to top][1top]
+
+
+## mapMarkers
+
+<span style="display:block;align:center;"><img src="images/configImages/outline_page_6.png" width="500"></span>
+Geometry to be shown on the map that relates the spatial features in this geometry to time-series data. **mapMarkers** could also be colorcoded using **markerAttrs** information provided in this object.
+
+<code>NOTE: **mapMarker** should be named with **comID** name to be related with time-series data.</code>
+```JSON
+"mapMarkers": {
+  "fnPath": "lid_usgs.geojson",
+  "comIDName": "usgs_id",
+  "geomType":"point",
+  "markerAttrs": {
+    "template": {
+      "var": [],
+      "path_format": "./data/noaa_nws/metric_retro.csv"
+    },
+    "comID": "comid"
+  },
+  "onEachFeature":{
+    "click": "clickFeature"
+  },
+  "plotTitle": {
+    "template": {
+      "var": ["usgs_name","area"],
+      "format": "{0}<br>Area: {1} km<sup>2</sup>"
+    }
+  },
+  "tooltip": {
+    "template": {
+      "var": [
+        "usgs_id",
+        "area"
+      ],
+      "format": "USGS id: {0}<br>Area:{1} km<sup>2</sup>"
+    },
+    "format": "",
+    "propertires": [
+      "usgs_id",
+      "area",
+      "metric"
+    ]
+  },
+  "additionalShapes":{
+    "template": {
+      "var": ["comID"],
+      "format": "./services/get_boundary.php?id={0}"
+    }
+  }
+}
+```
+
+_**Object reference:**_
+
+Tag Name  | Type   | Description  
+--|---|--
+**fnPath**  | String  |  Path pointing to the geometry file
+**comIDName**  | String  |  Header column name of the features in the geometry file specifying the spatial common ID
+**geometryType**  |  String |  Geometry type could be a point, polygon or line
+**markerAttrs**  | String  |  A CSV file containing attributes of interest to be color-coded with or shown in tooltip when hovering on the features
+**markerAttrs.template**  | Object  | An object containing the template for path generator
+**markerAttrs.template.var**  | String Array  | An array to be used for substituting the values in **path_format** for defining the data source containing the attributes
+**markerAttrs.comID**  |  String |  Column name that correspond to comID
+**onEachFeature.click**  | String  |  String name of the function to be executed on the click event at each geometry feature defined in **mapMarkers**
+**plotTitle.template**  | Object  | An object that defines the text to be shown in tooltip when hovering on the features. Variables correspond to the column names inside **markerAttrs**
+**tooltip**  | Object  | Tooltip object properties to be shown on hovering on the geometry features provided by **mapMarkers**
+**additionalShapes**  | Object  |  Additional geometry that are shown after clicking event on the geometry features
+
+[Back to top][1top]
+
+## controls
+
+<span style="display:block;align:center;"><img src="images/configImages/outline_page_345.png" width="500"></span>
+
+**controls** is an object that specifies the properties of the drop-down menu for elements 3,4, and 5 and color palette for map marker attributes (**markerAttrs**).
+```JSON
+"controls": {
+  "markerAttrs": {
+    "kge": {
+      "var_id": "kge",
+      "var_name": "KGE",
+      "onEvent": "selectMetric",
+      "selected": 1,
+      "colorPalette": ["#fafa6e", "#ff1700"],
+      "nBins": 9,
+      "method": "quantiles",
+      "range": [-0.1, 1]
+    },
+    "corr": {
+      "var_id": "corr",
+      "var_name": "Correlation",
+      "onEvent": "selectMetric",
+      "selected": 0,
+      "colorPalette": ["#fafa6e", "#2A4858"],
+      "nBins": 8,
+      "method": "equidistant",
+      "range" :[-2, 2]
+    }
+  },
+  "prod": {
+    "v1": {
+      "var_id": "nwm_mrms",
+      "var_name": "NWM (MRMS)",
+      "onEvent": "select_sim_type",
+      "selected": 1
+    },
+    "v2": {
+      "var_id": "hlm_mrms",
+      "var_name": "HLM (MRMS)",
+      "onEvent": "select_sim_type",
+      "selected": 0
+    }
+  },
+  "baseMapType": {
+    "v1": {
+      "var_id": "light_all",
+      "var_name": "Light",
+      "onEvent": "basemap_changer",
+      "selected": 1
+    }
+  }
+}
+```
+
+_**Object reference:**_
+
+Tag Name  | Type   | Description  
+--|---|--
+**fnPath**  | String  |  Path pointing to the geometry file
+**comIDName**  | String  |  Header column name of the features in the geometry file specifying the spatial common ID
+**geometryType**  |  String |  Geometry type could be a point, polygon or line
+**markerAttrs**  | String  |  A CSV file containing attributes of interest to be color-coded with or shown in tooltip when hovering on the features
+**markerAttrs.template**  | Object  | An object containing the template for path generator
+**markerAttrs.template.var**  | String Array  | An array to be used for substituting the values in **path_format** for defining the data source containing the attributes
+**markerAttrs.comID**  |  String |  Column name that correspond to comID
+**onEachFeature.click**  | String  |  String name of the function to be executed on the click event at each geometry feature defined in **mapMarkers**
+**plotTitle.template**  | Object  | An object that defines the text to be shown in tooltip when hovering on the features. Variables correspond to the column names inside **markerAttrs**
+**tooltip**  | Object  | Tooltip object properties to be shown on hovering on the geometry features provided by **mapMarkers**
+**additionalShapes**  | Object  |  Additional geometry that are shown after clicking event on the geometry features
+
 [Back to top][1top]
