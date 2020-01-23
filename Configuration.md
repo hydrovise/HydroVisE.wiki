@@ -9,7 +9,7 @@ Config file is a nested JSON object structured based on HyGIS components. Parent
 
 Notes for users:
 - Config file should not have repetitive parent objects.
-- It is recommended to use a text editor other for easier creation of config file (e.g. [Notepad++](https://notepad-plus-plus.org/), [Atom](https://atom.io/)).
+- It is recommended to use a text editor other for easier creation of config file (e.g. [Notepad++](https://notepad-plus-plus.org/?target=_blank), [Atom](https://atom.io/?target=_blank)).
 -
 
 ```JSON
@@ -242,7 +242,7 @@ Tag Name  | Type   | Description
 **filename**  | String |  Path to the data
 **comID** | String   |  Common Identifier (comID) string for selecting spatial location.  
 **unit_convert**  | float  |  Conversion multiplier for provided data
-**style**  | Object  | Plotly annotation style object. Refer to [Plotly JavaScript Annotations Reference](https://plot.ly/javascript/text-and-annotations/)
+**style**  | Object  | Plotly annotation style object. Refer to [Plotly JavaScript Annotations Reference](https://plot.ly/javascript/text-and-annotations/?target=_blank)
 **lines**  |  Object | Object containing the header column names existing in **filename** for plotting horizontal lines in time-series plot
 **lines._headerName_.color**  | String  | Hex color for each horizontal line
 
@@ -364,20 +364,20 @@ Tag Name  | Type   | Description
       "var_name": "KGE",
       "onEvent": "selectMetric",
       "selected": 1,
+      "range": [-0.1, 1],
       "colorPalette": ["#fafa6e", "#ff1700"],
       "nBins": 9,
-      "method": "quantiles",
-      "range": [-0.1, 1]
+      "method": "quantiles"
     },
     "corr": {
       "var_id": "corr",
       "var_name": "Correlation",
       "onEvent": "selectMetric",
       "selected": 0,
+      "range" :[-2, 2],
       "colorPalette": ["#fafa6e", "#2A4858"],
       "nBins": 8,
-      "method": "equidistant",
-      "range" :[-2, 2]
+      "method": "equidistant"
     }
   },
   "prod": {
@@ -409,16 +409,181 @@ _**Object reference:**_
 
 Tag Name  | Type   | Description  
 --|---|--
-**fnPath**  | String  |  Path pointing to the geometry file
-**comIDName**  | String  |  Header column name of the features in the geometry file specifying the spatial common ID
-**geometryType**  |  String |  Geometry type could be a point, polygon or line
-**markerAttrs**  | String  |  A CSV file containing attributes of interest to be color-coded with or shown in tooltip when hovering on the features
-**markerAttrs.template**  | Object  | An object containing the template for path generator
-**markerAttrs.template.var**  | String Array  | An array to be used for substituting the values in **path_format** for defining the data source containing the attributes
-**markerAttrs.comID**  |  String |  Column name that correspond to comID
-**onEachFeature.click**  | String  |  String name of the function to be executed on the click event at each geometry feature defined in **mapMarkers**
-**plotTitle.template**  | Object  | An object that defines the text to be shown in tooltip when hovering on the features. Variables correspond to the column names inside **markerAttrs**
-**tooltip**  | Object  | Tooltip object properties to be shown on hovering on the geometry features provided by **mapMarkers**
-**additionalShapes**  | Object  |  Additional geometry that are shown after clicking event on the geometry features
+**markerAttrs**  | Object  |  Object containing list of attribute objects that with their properties
+**markerAttrs._kge_.var_id**  | String  | Attribute ID same as the column name in **markerAttrs** file
+**markerAttrs._kge_.var_name**  | String  |  Attribute name same as the column name in **markerAttrs** file
+**markerAttrs._kge_.onEvent**  | String  |  Name of the function to be used in the control element which executes a chain of actions for colorcoding the **mapMarkers**
+**markerAttrs._kge_.selected** | Boolean  |  Default attribute to be used for color-coding the **mapMarkers** when page loaded first timestamp
+**markerAttrs._kge_.colorPalette**   | Numeric Array  | Numeric Array specifying the lower and the upper bounds of **markerAttrs** data for color-coding
+**markerAttrs._kge_.colorPalette** | String Array  |  A two-element array that specifies the Hex color for lower and upper bound of **colorPalette**. Colors are interpolated and discretized thereafter.
+**markerAttrs._kge_.nBins** | Integer  |  Specifies the number of color bins for colorPallete **_[14]_**
+**markerAttrs._kge_.method**  | String  |  Method for Color-coding and **colorPalette** generation. Refer to [chroma.js](https://gka.github.io/chroma.js/?target=_blank) library for more information on other methods
+**prod**  | Object  |  An object that contains time-series product names
+**prod._v1_.var_id**  | String  |  Variable ID for selecting the **markerAttrs** or time-series
+**prod._v1_.var_name**  | String  |  Name to be shown in the dropdown list
+**prod._v1_.onEvent** | String  |  Name of the function to be used on selecting the item from dropdown list of variables
+**prod._v1_.selected**  |  Boolean |  Default variable to be used for color-coding **mapMarkers** when page is loaded
+**baseMapType**  | Object  |  An object that can contain multiple basemaps for Leaflet. A [reference](https://leaflet-extras.github.io/leaflet-providers/preview/?target=_blank) for multiple basemaps
+
 
 [Back to top][1top]
+
+## plotlyLayout
+
+<span style="display:block;align:center;"><img src="images/configImages/outline_page_78.png" width="500"></span>
+
+**plotlyLayout** defines the size and other styles of the time-series plot.
+
+```JSON  
+"plotlyLayout": {
+    "margin": {
+      "l": 80,
+      "r": 80,
+      "b": 70,
+      "t": 50,
+      "pad": 1
+    },
+    "titlefont": {
+      "size": 16,
+      "color": "black"
+    },
+    "legend": {
+      "x": 0,
+      "y": 1,
+      "traceorder": "normal",
+      "font": {
+        "size": 14,
+        "color": "#000"
+      },
+      "bgcolor": "rgba(255,255,255,0.90)",
+      "bordercolor": "#000000",
+      "borderwidth": 1,
+      "orientation": "h"
+    },
+    "xaxis": {
+      "titlefont": {
+        "size": 18,
+        "color": "#1c1c1c"
+      },
+      "tickfont": {
+        "size": 18,
+        "color": "black"
+      },
+      "type": "date"
+    },
+    "yaxis": {
+      "title": "Q (m3/s)",
+      "titlefont": {
+        "size": 18,
+        "color": "#1c1c1c"
+      },
+      "tickfont": {
+        "size": 18,
+        "color": "black"
+      },
+      "autorange": true,
+      "rangemode": "tozero",
+      "hoverformat": ".1f"
+    },
+    "plot_bgcolor": "#fff",
+    "paper_bgcolor": "#eee",
+    "hovermode": "closest",
+    "updatemenus": [
+      {
+        "buttons": [],
+        "direction": "left",
+        "pad": {
+          "r": 10,
+          "t": 10
+        },
+        "showactive": true,
+        "type": "buttons",
+        "x": 0,
+        "xanchor": "left",
+        "y": 1.15,
+        "yanchor": "top"
+      }
+    ],
+    "initMD": "-04-01 00:00:00",
+    "finalMD": "-12-01 00:00:00"
+  }
+  ```
+
+_**Object reference:**_
+
+Tag Name  | Type  |  Description
+--|---|--
+**margin**  | Object  |  Size and margin of the time-series plot. _l_:left,_r_:right,_b_:bottom,_t_:top and padding (_pad_)
+**titleFont**  | Object  |  Plot title size and colors
+**legend** | Object  |  Properties of the time-series legend
+**xaxis**  |  Object |  Properties of X-Axis
+**yaxis**  |  Object |  Properties of Y-Axis
+**updatemenus**  | Object  |  Location of the buttons for unit conversion using [**modJS**](#modJS)
+**initMD**  | String  |  Initial month-day-hour or lower bound of the date range of X-Axis. Year is added by selecting the year from control element # 1  
+**finalMD**  | String  |  Maximum month-day-hour or upper bound of the date range of Y-Axis. Year is added by selecting the year from control element # 1
+
+[Back to top][1top]
+
+## mapLayers
+
+
+<span style="display:block;align:center;"><img src="images/configImages/outline_page_11.png" width="500"></span>
+
+This is the configuration object for contextual map layers in the map inventory. **Contextual Map Inventory** is a control element that contains a list of predefined GIS layers. Also, users can upload their GIS layers, supported by HyGIS, using this control element. Refer to [Supported Data Types](https://github.com/njadid/HyGIS/wiki/Supported-data-types) for data requirements.
+
+
+```JSON
+"mapLayers": {
+  "ifc_rvr.geojson": {
+    "fnPath": "data/staticLayers/kmls/ifc_rvr.geojson.gz",
+    "fn": "ifc_rvr.geojson",
+    "var_name": "IFC Bridge Sensor",
+    "onEvent": "toggLyrStd",
+    "selected": false
+  }
+}
+```
+
+_**Object reference:**_
+
+Tag Name  | Type  |  Description
+--|---|--
+_**ifc_rvr.geojson**_  |  String | Object identifier for Leaflet mapLayers  
+**fnPath**  | String  | File path
+**fn** | String  | File name
+**var_name**  | String  |  Name of the item in the contextual map layers
+**onEvent**  | String  |  Name of the event to be triggered when clicked on the check box
+**selectec**  |  Boolean |  Enables the layer on the map when page loaded by default
+
+[Back to top][1top]
+
+## map
+
+Defines the leaflet map properties
+
+```json
+"map": {
+  "center": [
+    41.9472,
+    -93.5403
+  ],
+  "defaultZoom": 8,
+  "maxZoom": 15,
+  "basemapList": {
+    "default": {
+      "id": "light_all",
+      "url": "http://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}.png",
+      "attribution": "&copy; <a href=\"http://www.openstreetmap.org/copyright\">OpenStreetMap</a> contributors, &copy; <a href=\"https://carto.com/attributions\">CARTO</a>",
+      "subdomains": "abcd"
+    }
+  }
+}
+```
+
+_**Object reference:**_
+
+Tag Name  | Type  |  Description
+--|---|--
+**center**  | Numeric Array  | An array of [**latitude** and **longitude**] for specifying center of the spatial domain of interest
+**defaultZoom**  |  Integer |  Default Zoom level when page is loaded
+**basemaplist**  | Object  | An object containing desired basemaps in the HyGIS
