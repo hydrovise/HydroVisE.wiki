@@ -128,26 +128,26 @@ The **traces** object consists of information on the time-series data. Users can
 ```
 _**Object reference:**_
 
-| Tag name | Type | Description |
-|----------|------|-------------|
-| **prod** | String | Product or data source name |
-| **x_name** | String | Column name in data source to be assigned to x-axis |
-| **y_name** | String | Column name in data source to be assigned to y-axis |
-| **modEnabled**   |  Boolean (True,False) | Enables modTraces extension module for converting the provided trace data to another unit using conversion table    |
-| **dynamic** | Boolean | Only default time-series will be shown on the time-series plot and user can add additional time-series from variable control element |
-| **ensemble**   | Boolean | Allows user to select time-series from ensemble of time-series to be visualized   |
-| **template** | Object | Template path for time-series data sources for visualizations - Refer to data sources for more information|
-|**template.var**   |  String Array | Elements of this array are substituted with the curly brackets in the **path_format** for defining data sources (described next)|
-| **template.path_format**   | String  | A string for definition of a data source for the time-series. The string can contain curly brackets containing numbers corresponding to element number of **template.var**|
-| **style**  | Object | Plotly plot style - Refer to [Plotly JavaScript reference](https://plot.ly/javascript/#fundamentals?target=_blank) for more detailed information  |
-| **style.yaxis**   | String  | Multiple Y axes for showing different variables at a given location with different y-axes  |
-| **style.type**, **style.mode**, **style.line** | String | Refer to [Plotly JavaScript plot reference](https://plot.ly/javascript/#fundamentals?target=_blank) for more plot types. For example, style.mode = "marker" will show data points as markers. |
-| **style.line.color**  | String | Hex color for the time-series.  |
+Tag name                                       | Type                 | Description
+-----------------------------------------------|----------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+**prod**                                       | String               | Product or data source name
+**x_name**                                     | String               | Column name in data source to be assigned to x-axis
+**y_name**                                     | String               | Column name in data source to be assigned to y-axis
+**modEnabled**                                 | Boolean (True,False) | Enables modTraces extension module for converting the provided trace data to another unit using conversion table
+**dynamic**                                    | Boolean              | Only default time-series will be shown on the time-series plot and user can add additional time-series from variable control element
+**ensemble**                                   | Boolean              | Allows user to select time-series from ensemble of time-series to be visualized
+**template**                                   | Object               | Template path for time-series data sources for visualizations - Refer to data sources for more information
+**template.var**                               | String Array         | Elements of this array are substituted with the curly brackets in the **path_format** for defining data sources (described next)
+**template.path_format**                       | String               | A string for definition of a data source for the time-series. The string can contain curly brackets containing numbers corresponding to element number of **template.var**
+**style**                                      | Object               | Plotly plot style - Refer to [Plotly JavaScript reference](https://plot.ly/javascript/#fundamentals?target=_blank) for more detailed information
+**style.yaxis**                                | String               | Multiple Y axes for showing different variables at a given location with different y-axes
+**style.type**, **style.mode**, **style.line** | String               | Refer to [Plotly JavaScript plot reference](https://plot.ly/javascript/#fundamentals?target=_blank) for more plot types. For example, style.mode = "marker" will show data points as markers.
+**style.line.color**                           | String               | Hex color for the time-series.
 
 [Back to top][1top]
 
 
-### modTraces
+## modTraces
 
 <span style="display:block;align:center;"><img src="images/configImages/outline_page_7.png" width="500"></span>
 
@@ -176,20 +176,21 @@ _**Object reference:**_
   }
 }
 ```
-|Tag Name | Type | Description |
-|---|---|---|
-| **modJS** | String | Extension module JavaScript source |
-| **modMethod** | String | The JS function to be used for conversion that has mathematical functions for regressions between original variable and converted variable |
-| **modEvnt** | String|  A function inside **modJS**-defined function that configures plot titles, [horizontalGrid](#horizontalGrid) and shows converted data on the time-series plot.|
-| **default** |  String | Header name for conversion table (CSV) to be used in conversion |
-| **mod.default** |  Object | Module properties |
-| **mod.default.button** | String  | Changes the default button highlight in time-series plot for conversions  |
-| **mod.default.pltPath**  | String  | Pointer to plot object's y-axis title to be modified with the provided **mod.val**  |
-| **mod.default.val**  | String  | String to be substituted in time-series plot Y-axis after conversion  |
-| **mod.derived**  | Object  | Module properties |
-| **mod.derived.button** | String  | Highlights the button that is in use as the current unit for the time-series plot |
-| **mod.derived.pltPath**  | String  | Pointer to plot object's y-axis title to be modified with the provided **mod.val**  |
-| **mod.derived.val**  | String  | Pointer to plot object's y-axis title to be modified with the provided **mod.val**  |
+
+Tag Name                | Type   | Description                                                                                                                                                   
+-------------------------|--------|---------------------------------------------------------------------------------------------------------------------------------------------------------------
+**modJS**               | String | Extension module JavaScript source                                                                                                                            
+**modMethod**           | String | The JS function to be used for conversion that has mathematical functions for regressions between original variable and converted variable                    
+**modEvnt**             | String | A function inside **modJS**-defined function that configures plot titles, [horizontalGrid](#horizontalGrid) and shows converted data on the time-series plot.
+**default**             | String | Header name for conversion table (CSV) to be used in conversion                                                                                               
+**mod.default**         | Object | Module properties                                                                                                                                             
+**mod.default.button**  | String | Changes the default button highlight in time-series plot for conversions                                                                                      
+**mod.default.pltPath** | String | Pointer to plot object's y-axis title to be modified with the provided **mod.val**                                                                            
+**mod.default.val**     | String | String to be substituted in time-series plot Y-axis after conversion                                                                                          
+**mod.derived**         | Object | Module properties                                                                                                                                             
+**mod.derived.button**  | String | Highlights the button that is in use as the current unit for the time-series plot                                                                             
+**mod.derived.pltPath** | String | Pointer to plot object's y-axis title to be modified with the provided **mod.val**                                                                            
+**mod.derived.val**     | String | Pointer to plot object's y-axis title to be modified with the provided **mod.val**                                                                            
 
 [Back to top][1top]
 
@@ -414,8 +415,8 @@ Tag Name  | Type   | Description
 **markerAttrs._kge_.var_name**  | String  |  Attribute name same as the column name in **markerAttrs** file
 **markerAttrs._kge_.onEvent**  | String  |  Name of the function to be used in the control element which executes a chain of actions for colorcoding the **mapMarkers**
 **markerAttrs._kge_.selected** | Boolean  |  Default attribute to be used for color-coding the **mapMarkers** when page loaded first timestamp
-**markerAttrs._kge_.colorPalette**   | Numeric Array  | Numeric Array specifying the lower and the upper bounds of **markerAttrs** data for color-coding
-**markerAttrs._kge_.colorPalette** | String Array  |  A two-element array that specifies the Hex color for lower and upper bound of **colorPalette**. Colors are interpolated and discretized thereafter.
+**markerAttrs._kge_.range**   | Numeric Array  | Numeric Array specifying the lower and the upper bounds of **markerAttrs** data for color-coding
+**markerAttrs._kge_.colorPalette** | String Array  |  An array that specifies the Hex color for each bin of color palette **_[16]_**. This could be a two-element array for which the colors will be interpolated
 **markerAttrs._kge_.nBins** | Integer  |  Specifies the number of color bins for colorPallete **_[14]_**
 **markerAttrs._kge_.method**  | String  |  Method for Color-coding and **colorPalette** generation. Refer to [chroma.js](https://gka.github.io/chroma.js/?target=_blank) library for more information on other methods
 **prod**  | Object  |  An object that contains time-series product names
@@ -423,7 +424,7 @@ Tag Name  | Type   | Description
 **prod._v1_.var_name**  | String  |  Name to be shown in the dropdown list
 **prod._v1_.onEvent** | String  |  Name of the function to be used on selecting the item from dropdown list of variables
 **prod._v1_.selected**  |  Boolean |  Default variable to be used for color-coding **mapMarkers** when page is loaded
-**baseMapType**  | Object  |  An object that can contain multiple basemaps for Leaflet. A [reference](https://leaflet-extras.github.io/leaflet-providers/preview/?target=_blank) for multiple basemaps
+**baseMapType**  | Object  |  An object that contains the list of basemap ID's that are defined in **map** object in **Config**. A [reference](https://leaflet-extras.github.io/leaflet-providers/preview/?target=_blank) for multiple basemaps
 
 
 [Back to top][1top]
@@ -520,7 +521,7 @@ Tag Name  | Type  |  Description
 **yaxis**  |  Object |  Properties of Y-Axis
 **updatemenus**  | Object  |  Location of the buttons for unit conversion using [**modJS**](#modJS)
 **initMD**  | String  |  Initial month-day-hour or lower bound of the date range of X-Axis. Year is added by selecting the year from control element # 1  
-**finalMD**  | String  |  Maximum month-day-hour or upper bound of the date range of Y-Axis. Year is added by selecting the year from control element # 1
+**finalMD**  | String  |  Maximum _month-day-hour_ or upper bound of the date range of Y-Axis. Year is added by selecting the year from control element # 1
 
 [Back to top][1top]
 
@@ -553,7 +554,7 @@ _**ifc_rvr.geojson**_  |  String | Object identifier for Leaflet mapLayers
 **fn** | String  | File name
 **var_name**  | String  |  Name of the item in the contextual map layers
 **onEvent**  | String  |  Name of the event to be triggered when clicked on the check box
-**selectec**  |  Boolean |  Enables the layer on the map when page loaded by default
+**selected**  |  Boolean |  Show/hide the layer on the map when page loaded by default
 
 [Back to top][1top]
 
@@ -584,6 +585,131 @@ _**Object reference:**_
 
 Tag Name  | Type  |  Description
 --|---|--
-**center**  | Numeric Array  | An array of [**latitude** and **longitude**] for specifying center of the spatial domain of interest
+**center**  | Numeric Array  | An array of **[latitude, longitude]** for specifying center of the spatial domain of interest
 **defaultZoom**  |  Integer |  Default Zoom level when page is loaded
-**basemaplist**  | Object  | An object containing desired basemaps in the HyGIS
+**basemaplist**  | Object  | An object containing desired basemaps in the HyGIS - For more basemaps refer to [Leaflet basemap page](https://leaflet-extras.github.io/leaflet-providers/preview/)
+**basemapList._default_**  | Object  |  An object containing Leaflet basmeap properties
+**basemapList._default_.id**  | String  |  ID for internal recognition of the basemap and basemap selector control element  
+**basemapList._default_.url**  | String  |  The data source for the basemap PNG tile maps
+**basemapList._default_.attribution**  | String  |  HTML element for basemap source credit
+**basemapList._default_.subdomain**  |  String | Letters as variables to be dynamically substituted in the **basemapList._default_.url** template URL
+
+[Back to top][1top]
+
+## customBaseMap
+
+Custom geometry to be shown on the map as a basemap. Visual properties of this geometry can be customized.  
+```json
+"customBaseMap": {
+    "url": "ifc_net3_simp.geojson",
+    "colors": {
+      "3": "#00e4ff",
+      "4": "#00c5ff",
+      "5": "#00acff",
+      "6": "#018eff",
+      "7": "#007dff",
+      "8": "#007bff",
+      "9": "#0055ff",
+      "10": "#000000",
+      "11": "#321321"
+    },
+    "name" : "River Network",
+    "propoertyName": "h_order"
+  }
+  ```
+
+  _**Object reference:**_
+
+  Tag Name  | Type  |  Description
+  --|---|--
+**url**  | String  | Data source
+**colors**  | String Array  | Array of Hex color codes for each attribute level
+**Name**  | String | Name of the layer in contextual map layer control element **_[11]_**
+**propertyName**  | String  |  Property name for which color-coding should apply.
+
+[Back to top][1top]
+
+
+## spatialData
+
+<span style="display:block;align:center;"><img src="images/configImages/outline_page_910.png" width="500"></span>
+
+Configurations for visualizing spatio-temporal data. Multiple variables are tabulated in as **_[10]_** a separate time-selection plot in **_[9]_**.
+
+```JSON
+"spatialData": {
+  "ET": {
+    "fnPath": "spatialData/2016/et",
+    "extension":".tif",
+    "name": "PM ET",
+    "timestamps": {
+      "fnPath": "spatialData/timestamps.json",
+      "extension": "json"
+    },
+    "style":{
+      "nBins": 8,
+      "method": "equidistant",
+      "range" :[0, 0.8],
+      "colorPalette":["#ffffff", "#e2ebde", "#c5d7be", "#a8c39e", "#8bb07f", "#6f9d62", "#528a44", "#327726", "#006400"]
+    }
+  }
+}
+```
+
+_**Object reference:**_
+
+Tag Name  | Type  |  Description
+--|---|--
+**fnPath**  | String  | Folder containing the spatio-temporal data named with unix timestamp
+**extension**  | String  |  File extension
+**name**  | String  | Variable name to be shown in color palette and contextual map layer inventory   
+**timestamps.fnPath**  | String  |  File path for the timestamps of spatial data
+**timestamps.extension**  | String  | Timestamp file extension
+**Style.nBins**  | Integer  |  Number of bins for color palette **_[16]_**
+**Style.method**  | String  | Method for creating color palette. Refer to [chroma.js](https://gka.github.io/chroma.js/?target=_blank) library for more information on other methods
+**style.range**   | Numeric Array  | Numeric Array specifying the lower and the upper bounds of **markerAttrs** data for color-coding
+**markerAttrs.colorPalette** | String Array  |  An array that specifies the Hex color for each bin of color palette **_[16]_**.
+
+[Back to top][1top]
+
+## timeSelectorLayout
+
+Layout and style of the timestamps plot for selecting multi-variate spatio-temporal data using control elements _**[9],[10]**_.
+
+```JSON
+"timeSelectorLayout":{
+  "margin": {
+    "l": 100,
+    "r":80,
+    "b": 30,
+    "t": 10,
+    "pad": 0
+  },
+  "yaxis": {
+    "fixedrange":true,
+    "visible": false,
+    "autorange": true
+  },
+  "xaxis": {
+    "type": "date"
+  },
+  "autosize": true,
+  "paper_bgcolor": "#ccc"
+}
+```
+
+
+_**Object reference:**_
+
+Tag Name  | Type  |  Description
+--|---|--
+**margin**  | Object  | Specifies the margin of the spatio-temporal data selector _**[9,10]**_   
+**yaxis.fixedrange**  | Boolean | Fixes the range for Y-axis
+**yaxis.visible**  | Boolean  | show/hide the Y-axis label  
+**yaxis.autorange**  | Boolean  | Adapts the y-axis range to available data range  
+**xaxis.type**  | String  |  Type of the x-axis. Refer to [Plotly JavaScript reference](https://plot.ly/javascript/#fundamentals?target=_blank) for more detailed information
+**autozie**  | Boolean  |  Automatically scales the axes to fit the data to the plot
+**paper_bgcolor**  | String  |  Hex color for the time selector plot's background color
+
+
+[Back to top][1top]
