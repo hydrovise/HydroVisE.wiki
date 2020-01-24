@@ -1,7 +1,7 @@
 
 Example implementation of HyGIS for real-time USGS data browser.
 
-![USGS Data Browser](images/UseCaseDemos/usgs_data_browser.gif)
+![Real-time USGS Data Browser](images/UseCaseDemos/usgs_data_browser.gif)
 
 Here is an the corresponding **config** file for this web-based data browser deployed using HyGIS.
 

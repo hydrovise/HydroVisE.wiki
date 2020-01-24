@@ -3,7 +3,7 @@
 * [Supported Data Types](https://github.com/njadid/HyGIS/wiki/Supported-data-types)
 * [Configuration](https://github.com/njadid/HyGIS/wiki/Configuration)
 * [Example Use Cases](https://github.com/njadid/HyGIS/wiki/Example-Use-Cases)
-  - [Real-time Streamflow Viewer](https://github.com/njadid/HyGIS/wiki/USGS-Data-Browser)
+  - [Real-time USGS Streamflow Viewer](https://github.com/njadid/HyGIS/wiki/USGS-Data-Browser)
   - [Sensor and Satellite-based Soil Moisture Visualization](https://github.com/njadid/HyGIS/wiki/Sensor-and-Satellite-based-Soil-Moisture-Visualization)
   - [Satellite-based Moisture Assimilation in Hydrologic Model](https://github.com/njadid/HyGIS/wiki/Satellite-based-Moisture-Assimilation-in-Hydrologic-Model)
   - Hydrologic Model Streamflow Predictions and Evaluations
