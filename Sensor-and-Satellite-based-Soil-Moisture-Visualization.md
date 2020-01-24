@@ -1,6 +1,6 @@
  Example demo and **config** file for implemented HyGIS web-app for visualization of field sensor and multiple satellite-based soil moisture products
 
-![Spatio-temporal visualization of field sensor and satellite-based soil moisture products](images/UseCaseDemos/SSM.gif)
+![Spatio-temporal visualization of field sensor and satellite-based soil moisture products](images/UseCaseDemos/SSMA_hygis.gif)
 
 Here is the config file used for creating this instance of HyGIS:
 ```json

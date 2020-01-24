@@ -1,8 +1,10 @@
-Example demo and **config** file for implemented HyGIS web-app for visualization and evaluation of streamflow predictions by **SMAP** and **SMOS** satellite-based soil moisture data assimilation into a distributed hydrologic model. As shown in animation below, user can examine the hydrologic model performance metrices for streamflow predictions and observations from USGS gauges.  
+Example demo and **config** file for implemented HyGIS web-app for visualization and evaluation of streamflow predictions by **SMAP** and **SMOS** satellite-based soil moisture data assimilation into a distributed hydrologic model.
+
+As shown in animation below, user can examine the hydrologic model performance metrices for streamflow predictions and observations from USGS gauges.  
 
 ![Real-time USGS Data Browser](images/UseCaseDemos/SSDA.gif)
 
-The **config** file for this demo is setup as below:
+The **config** file for this demo is given below:
 
 
 ```json
