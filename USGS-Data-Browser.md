@@ -142,58 +142,6 @@ Here is an the corresponding **config** file for this web-based data browser dep
     }
   },
   "controls": {
-    "markerAttrs": {
-      "v1": {
-        "var_id": "kge",
-        "var_name": "KGE",
-        "onEvent": "selectMetric",
-        "selected": 1
-      },
-      "v3": {
-        "var_id": "cc",
-        "var_name": "Correlation",
-        "onEvent": "selectMetric",
-        "selected": 0
-      },
-      "v4": {
-        "var_id": "nrmse",
-        "var_name": "nRMSE",
-        "onEvent": "selectMetric",
-        "selected": 0
-      },
-      "v5": {
-        "var_id": "mae",
-        "var_name": "nMAE",
-        "onEvent": "selectMetric",
-        "selected": 0
-      }
-    },
-    "prod": {
-      "v1": {
-        "var_id": "ifc_hlm",
-        "var_name": "IFC (HLM)",
-        "onEvent": "select_sim_type",
-        "selected": 1
-      },
-      "v2": {
-        "var_id": "ifc_nwm",
-        "var_name": "IFC (NWM)",
-        "onEvent": "select_sim_type",
-        "selected": 0
-      },
-      "v3": {
-        "var_id": "mrms_hlm",
-        "var_name": "MRMS (HLM)",
-        "onEvent": "select_sim_type",
-        "selected": 0
-      },
-      "v4": {
-        "var_id": "mrms_nwm",
-        "var_name": "MRMS (NWM)",
-        "onEvent": "select_sim_type",
-        "selected": 0
-      }
-    },
     "baseMapType": {
       "v1": {
         "var_id": "light_all",
