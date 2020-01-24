@@ -6,7 +6,7 @@
   - [Real-time USGS Streamflow Viewer](https://github.com/njadid/HyGIS/wiki/USGS-Data-Browser)
   - [Sensor and Satellite-based Soil Moisture Visualization](https://github.com/njadid/HyGIS/wiki/Sensor-and-Satellite-based-Soil-Moisture-Visualization)
   - [Satellite-based Moisture Assimilation in Hydrologic Model](https://github.com/njadid/HyGIS/wiki/Satellite-based-Moisture-Assimilation-in-Hydrologic-Model)
-  - Hydrologic Model Streamflow Predictions and Evaluations
+  - Hydrologic Model Streamflow Predictions and Evaluations in Hindcast and Forecast Mode
     - [Retrospective Analysis](https://github.com/njadid/HyGIS/wiki/Retrospective-Analysis)
     - [Lead-time](https://github.com/njadid/HyGIS/wiki/Lead-Time)
     - [Issue-Time](https://github.com/njadid/HyGIS/wiki/Issue-Time)
