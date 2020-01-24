@@ -1,11 +1,10 @@
 [1top]: #
-[1configDescr]: #Config-objects-descriptions
 
 HyGIS uses **Config** file for deployment, module interactions, and metadata. Information on this page will help a potential user build their own application using HyGIS by creating a **Config** file.
 
 As mentioned in [**Architecture and Workflow**](https://github.com/njadid/HyGIS/wiki/Architecture-and-Workflow/?target=_blank), control elements are generated dynamically depending on the **Config** file. Therefore, in this page we will first review the **static** components. Thereafter, dynamic components and extension modules are described.
 ___
-## Config file structure
+
 Config file is a nested JSON object structured based on HyGIS components. Parent objects in **Config** file are shown below:
 
 Notes for users:
@@ -30,31 +29,9 @@ Notes for users:
   "timeSelectorLayout":{},
 }
 ```
-
-## Config Object Summary
+Each object is described by its name and relevant element in GUI in the table below.
 <img src="images/outline_w_numbers.png"><br>
 
-<<<<<<< HEAD
-Each object is described by its name and relevant element in GUI in the table below.
-
-
-| ID                 | Description |                                                                              |
-|--------------------|-------------|------------------------------------------------------------------------------|
-| [page](#page)               | -           | Custom page title                                                            |
-| data_part          | 1           | Specifies the data organization in data sources                              |
-| traces             | 7           | Time-series data visualization styles                                        |
-| modTrace           | 7           | Extension module for converting the traces from one unit to another          |
-| horizontalGrid     | 7           | Horizontal lines at the time-series plot                                     |
-| mapMarkers         | 6           | Geometry to be shown on the map that contain the time-series                 |
-| controls           | 3,4         | Control elements for navigating in each dimension of the Data cubes          |
-| plotlyLayout       | 7,8         | Time-series plot layout and style                                            |
-| mapLayers          | 11          | Map layers for contextual map inventory                                      |
-| map                | 6           | Leaflet map properties                                                       |
-| customBaseMap      | 6           | Custom basemap as an additional layer to be colored with its attributes      |
-| spatialData        | 9,16        | Spatio-temporal time-series data sources, timestamps and color palette style |
-| timeSelectorLayout | 9,10        | Layout for the spatio-temporal data time selector                            |
-
-=======
 | Object name                               | Relevant Element ID(s) in GUI | Description                                                                  |
 |-------------------------------------------|-------------------------------|------------------------------------------------------------------------------|
 | [**page**](#page)                             | -                             | Custom page title                                                            |
@@ -71,7 +48,6 @@ Each object is described by its name and relevant element in GUI in the table be
 | [**customBaseMap**](#customBaseMap)           | 6                             | Custom basemap as an additional layer to be colored with its attributes      |
 | [**spatialData**](#spatialData)               | 9,16                          | **Extension module** for spatio-temporal time-series data sources, timestamps and color palette style |
 | [**timeSelectorLayout**](#timeSelectorLayout) | 9,10                          | Layout for the spatio-temporal data time selector                            |
->>>>>>> fa5094e8cd398cb95e90ad608b7e9fa8009b8a11
 ---
 
 ## page
@@ -568,10 +544,6 @@ This is the configuration object for contextual map layers in the map inventory.
   }
 }
 ```
-<<<<<<< HEAD
-<span style="display:block;align:center;"><img src="images/configImages/outline_page_title.png" width="500"></span><br>
-[Back to Table 1][#Config-objects-descriptions]
-=======
 
 _**Object reference:**_
 
@@ -741,4 +713,3 @@ Tag Name  | Type  |  Description
 
 
 [Back to top][1top]
->>>>>>> fa5094e8cd398cb95e90ad608b7e9fa8009b8a11
