@@ -587,7 +587,7 @@ Tag Name  | Type  |  Description
 --|---|--
 **center**  | Numeric Array  | An array of **[latitude, longitude]** for specifying center of the spatial domain of interest
 **defaultZoom**  |  Integer |  Default Zoom level when page is loaded
-**basemaplist**  | Object  | An object containing desired basemaps in the HyGIS - For more basemaps refer to [Leaflet basemap page](https://leaflet-extras.github.io/leaflet-providers/preview/)
+**basemaplist**  | Object  | An object containing desired basemaps in the HyGIS - For more basemaps refer to [Leaflet basemap page](https://leaflet-extras.github.io/leaflet-providers/preview/?target=_blank)
 **basemapList._default_**  | Object  |  An object containing Leaflet basmeap properties
 **basemapList._default_.id**  | String  |  ID for internal recognition of the basemap and basemap selector control element  
 **basemapList._default_.url**  | String  |  The data source for the basemap PNG tile maps
