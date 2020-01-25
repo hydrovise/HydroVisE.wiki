@@ -2,7 +2,7 @@ Example demo and **config** file for implemented HyGIS web-app for visualization
 
 As shown in animation below, user can examine the hydrologic model performance metrices for streamflow predictions and observations from USGS gauges.  
 
-![Real-time USGS Data Browser](images/UseCaseDemos/SSDA.gif)
+![Satellite-based soil moisture assimilation hydrologic model predictions](images/UseCaseDemos/SSDA.gif)
 
 The **config** file for this demo is given below:
 
