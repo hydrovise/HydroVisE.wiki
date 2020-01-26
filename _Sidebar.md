@@ -1,4 +1,4 @@
-![**General layout for HyGIS**](images/LOGO/LOGO1.png)
+![**General layout for HyGIS**](images/logo/logo1.png)
 # HyGIS
 
 
