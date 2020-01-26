@@ -1,5 +1,6 @@
 # Welcome to the HyGIS wiki page!
 ![**General layout for HyGIS**](images/logo/logo1.png)
+
 This page provides brief information about HyGIS.
 
 ## **What is HyGIS?**
