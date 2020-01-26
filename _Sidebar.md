@@ -1,15 +1,15 @@
+![**General layout for HyGIS**](images/LOGO/LOGO1.png)
 # HyGIS
 
 
 * [Home](https://github.com/njadid/HyGIS/wiki)
-
 * [Architecture and Workflow](https://github.com/njadid/HyGIS/wiki/Architecture-and-Workflow)
 * [Supported Data Types](https://github.com/njadid/HyGIS/wiki/Supported-data-types)
 * [Configuration](https://github.com/njadid/HyGIS/wiki/Configuration)
 * [Quick Setup]
 
 
-Demos for example Use Cases
+Example Use Cases
 ---
 
 * [Real-time USGS Streamflow Viewer](https://github.com/njadid/HyGIS/wiki/USGS-Data-Browser)
