@@ -4,9 +4,11 @@
 
 * [Home](https://github.com/njadid/HyGIS/wiki)
 * [Architecture and Workflow](https://github.com/njadid/HyGIS/wiki/Architecture-and-Workflow)
-* [Supported Data Types](https://github.com/njadid/HyGIS/wiki/Supported-data-types)
+* Data
+  - [Data Types](https://github.com/njadid/HyGIS/wiki/Supported-data-types)
+  - [Data Sources](https://github.com/njadid/HyGIS/wiki/Data-Sources)
 * [Configuration](https://github.com/njadid/HyGIS/wiki/Configuration)
-* [Quick Setup]
+* [Quick Setup](https://github.com/njadid/HyGIS/wiki/Quick-Setup)
 
 
 Example Use Cases
@@ -19,7 +21,8 @@ Example Use Cases
   - [Lead-time](https://github.com/njadid/HyGIS/wiki/Lead-Time)
   - [Issue-Time](https://github.com/njadid/HyGIS/wiki/Issue-Time)
 
-
-[Future Developments](https://github.com/njadid/HyGIS/wiki/Future-Developments)
-[About](https://github.com/njadid/HyGIS/wiki/About)
-[License](https://github.com/njadid/HyGIS/wiki/License)
+More
+---
+* [Future Developments](https://github.com/njadid/HyGIS/wiki/Future-Developments)
+* [About](https://github.com/njadid/HyGIS/wiki/About)
+* [License](https://github.com/njadid/HyGIS/wiki/License)
