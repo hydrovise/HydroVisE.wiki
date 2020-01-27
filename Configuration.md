@@ -10,7 +10,6 @@ Config file is a nested JSON object structured based on HyGIS components. Parent
 Notes for users:
 - Config file should not have repetitive parent objects.
 - It is recommended to use a text editor other for easier creation of config file (e.g. [Notepad++](https://notepad-plus-plus.org/?target=_blank), [Atom](https://atom.io/?target=_blank)).
--
 
 ```JSON
 {
