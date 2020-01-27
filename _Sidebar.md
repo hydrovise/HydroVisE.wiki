@@ -25,4 +25,4 @@ More
 ---
 * [Future Developments](https://github.com/njadid/HyGIS/wiki/Future-Developments)
 * [About](https://github.com/njadid/HyGIS/wiki/About)
-* [License](https://github.com/njadid/HyGIS/wiki/License)
+* [License](https://github.com/njadid/HyGIS/blob/master/LICENSE)

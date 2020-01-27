@@ -58,4 +58,4 @@ HyGIS is developed mainly by Navid Jadidoleslam and Radoslaw Goska at the Iowa F
 
 
 ## License
-Refer to [**Licence**](https://github.com/njadid/HyGIS/wiki/License) page for further information and license agreements.
+Refer to [**Licence**](https://github.com/njadid/HyGIS/blob/master/LICENSE) page for further information and license agreements.
