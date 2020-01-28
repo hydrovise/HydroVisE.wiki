@@ -1,6 +1,8 @@
-This tutorial shows an example of basic HyGIS configuration and deployment given in **example1** folder in [**HyGIS GitHub repository**](https://github.com/njadid/HyGIS). In this example tutorial, we assume that user has Google Chrome and wants to deploy HyGIS for visualizing their data on web-browser.
+This tutorial shows an example of basic HyGIS configuration and deployment given in **example** folder in [**HyGIS GitHub repository**](https://github.com/njadid/HyGIS). In this example tutorial, we assume that user has Google Chrome and wants to deploy HyGIS for visualizing their data on web-browser.
 
-The objective of this tutorial is to describe a HyGIS data organization, configuration, and deployment. First, we need a web-server.
+The objective of this tutorial is to describe basics of HyGIS data organization, configuration, and deployment.
+
+First, we need a web-server.
 
 Install web server for chrome
 ---
@@ -20,22 +22,19 @@ If you open this extension, a window will be shown as below. Choose the folder t
 ![Web-server for chrome](images/2020/01/web-server-for-chrome.png)
 
 
-
-Example HyGIS configuration and deployment
----
-
-Let's download HyGIS code and unzip the zip file content to web-server's root location.
-![Access and download HyGIS from GitHub](images/quick-setup/download.gif)
+## Part 1
+### Example HyGIS configuration and deployment
 
 
+Let's download [HyGIS code's Zip file](https://github.com/njadid/HyGIS/archive/master.zip) and unzip its content to web-server's root location.
 
-Let us start from an example hydrologic model simulation and performance evaluations. For this example, we have selected Turkey River watershed located in North-East of the state of Iowa. There are 7 USGS streamflow gauges inside this basin.
+Let us start from an example of hydrologic model simulation and performance evaluations. For this example, we have selected Turkey River watershed located in North-East of the state of Iowa. As shown in the figure below, there are 7 USGS streamflow gauges inside this basin.
 
 | <span style="display:block;align:center;"><img src="images/tutorial1/basin.png" width="500"></span> |
 |:--:|
 | **Domain of interest:** Turkey River basin - Blue dots show the locations of USGS streamflow observations in this basin. River network is shown as light blue lines with different size that correspond to horton order. |
 
-Let's assume that user is interested in visualizing the streamflow data corresponding to each location shown in figure above. These locations are specified by **mapMarkers** in **HyGIS** config file. **mapMarkers** is a **geoJSON** file that contains geographic location of the map markers along with CRS (Coordinate Reference System) that defines the georeference of the features inside the geometry collection.
+Let's assume that user is interested in visualizing the streamflow data corresponding to each location shown in figure above. These locations are specified by **mapMarkers** in **HyGIS** config file. **mapMarkers** is a **geoJSON** file that contains geographic location of the markers along with CRS (Coordinate Reference System) that defines the georeference of the features inside the geometry collection. In this example, we use a geoJSON file as shown below:
 
 ```json
 {
@@ -54,7 +53,7 @@ Let's assume that user is interested in visualizing the streamflow data correspo
 }
 ```
 
-A user could be interested in visualizing multiple time-series associated with each location for multiple years. Data organization could look like below:
+A user might be interested in visualizing multiple time-series associated with each location for multiple years. Folder structure for the time-series data could look like below:
 
 ![Example Folder Structure](images/2020/01/example-folder-structure.png)
 
@@ -63,7 +62,9 @@ In this example, file names are **comID**'s that relate the spatial location to 
 
 <code>timeseries/**year**/**var_name**/**comID**.csv</code>
 
-In this example streamflow timeseries data are provided with CSV files
+<code>NOTE: In this example, we have organized the data with folders and subfolders. But this is not a requirement for HyGIS as long as the file path template string is defined properly. </code>
+
+In this example streamflow timeseries data are provided as CSV files with header names that are used in **traces** object inside **config** file.
 
 ```CSV
 dt,Q
@@ -299,15 +300,78 @@ Let's call our config filename as **"testconfig.json"** and put it in the **exam
 
 Try it yourself!
 
-Here is what the final HyGIS instance looks like:
+Here is what this configuration setup for HyGIS looks like:
 
 ![Tutorial 1 animation](images/tutorial1/markers_only.gif)
 
-Now let's say we have values that we can use for color-coding the markers and navigating over these values. For example, these values could be the Hydrologic model performance metrices.
+## Part 2: Adding Marker Attributes
 
-We can enable control elements for navigating over marker attributes (metrices) and variables (simulation types) by adding two objects (described in [Configuration](https://github.com/njadid/HyGIS/wiki/Configuration)). We also need to add **markerAttributes** to **mapMarkers** object in the **config** file.
+Now, let's say we have values that we can use for color-coding the markers and navigating over these values. For example, these values could be a hydrologic model's performance metrices.
 
-Add control elements using this addition to **controls** in config file.
+We can enable control elements for navigating over marker attributes (metrices) and variables (simulation types) by adding two objects (described in [Configuration](https://github.com/njadid/HyGIS/wiki/Configuration)).
+
+First, we need to defvine the data source for marker Attributes inside **mapMarkers** object in the **config** file.
+
+Let's add this object to **mapMarkers** object.
+```json
+"markerAttrs": {
+      "template": {
+        "var": [],
+        "path_format": "example/vectors/markerAttrs.csv"
+      },
+      "comID": "lid"
+    }
+```
+For this example, we use **lid** column as **comID** to be consistent. The CSV content is shown below. In this case, metrices for performance evaluations. A CSV file is provided to the config:
+
+```csv
+year,prod,correlationcoefficient,kge,nashsutcliffe,lid,Area,Slope,t_trav,nRMSE,nMAE,timing,norm_bias,ppd,pt_change_vol
+2016,Q_ol,0.633,0.387,0.358,399598.000,336.699,0.055,14.230,0.009,0.006,0.000,0.197,-0.512,23.594
+2016,Q_ol,0.877,0.832,0.735,399711.000,909.086,0.148,38.310,0.009,0.005,2.000,0.079,0.050,10.563
+2017,Q_ol,0.896,0.856,0.795,399711.000,909.086,0.148,38.310,0.016,0.007,2.000,0.045,-0.203,9.426
+2016,Q_ol,0.919,0.578,0.773,483619.000,458.428,0.067,22.500,0.025,0.012,0.000,-0.146,-0.379,-27.398
+2017,Q_ol,0.591,0.511,0.112,483619.000,458.428,0.067,22.500,0.011,0.007,0.000,0.269,-0.238,26.640
+2016,Q_ol,0.869,0.436,0.610,434365.000,1667.954,0.080,43.980,0.028,0.013,1.000,-0.176,-0.531,-29.267
+2017,Q_ol,0.682,0.631,0.409,434365.000,1667.954,0.080,43.980,0.012,0.008,2.000,0.129,-0.240,14.206
+2016,Q_ol,0.872,0.555,0.680,434478.000,2359.481,0.116,70.140,0.019,0.009,2.000,-0.162,-0.211,-23.062
+2017,Q_ol,0.616,0.577,0.314,434478.000,2359.481,0.116,70.140,0.011,0.007,8.000,0.107,-0.286,9.210
+2016,Q_ol,0.860,0.657,0.707,434514.000,4032.614,0.139,80.270,0.013,0.006,3.000,-0.110,-0.184,-12.971
+2017,Q_ol,0.810,0.768,0.616,434514.000,4032.614,0.139,80.270,0.010,0.006,2.000,0.121,-0.065,12.561
+```
+**year**,**prod** which is variable name (or product name), **lid** (comID) are required for selecting marker attributes for color coding. At least one attributes should be provided in this CSV file for colorcoding the markers. Here is a table that describes the markerAttributes given above:
+
+| var_id                 | Description                       |
+|------------------------|-----------------------------------|
+| **year**               | Corresponding year for the metric |
+| **prod**               | Name of the product               |
+| **lid**                | LinkID as an identifier for comID |
+| correlationcoefficient | Correlation Coefficient           |
+| kge                    | Kling-Gupta Efficiency            |
+| nashsutcliffe          | Nash-Sutcliff Efficiency          |
+| Area                   | Upstream Area (km<sup>2</sup>)    |
+| Slope                  | Mean Slope of the basin           |
+| t_trav                 | Travel time (hr)                  |
+| nRMSE                  | Normalized Root mean Squred Error |
+| nMAE                   | Normalized Mean Absolute Error    |
+| timing                 | Timing difference of the peak     |
+| norm_bias              | Normalized Basia                  |
+| ppd                    | Percent peak difference           |
+| pt_change_vol          | Percent volume difference         |
+
+
+Define metrices/attributes for color-coding. We have only one product (**prod**) that has associated marker attributes. Therefore, here is an addition to **controls** object.
+```json
+"prod":{
+  "Q_ol": {
+        "var_id": "Q_ol",
+        "var_name": "Open loop",
+        "onEvent": "select_sim_type",
+        "selected": 1
+      }  
+}
+```
+
+Add control elements and color palettes for each attribute of interest from **markerAttrs** CSV file using this addition to **controls** in config file.
 ```json
 "controls":{
   "markerAttrs": {
@@ -344,54 +408,9 @@ Add control elements using this addition to **controls** in config file.
 }
 ```
 
-Define metrices/attributes for color-coding. We have only one product (**prod**) that has associated marker attributes. Therefore, here is an addition to **controls** object.
-```json
-"prod":{
-  "Q_ol": {
-        "var_id": "Q_ol",
-        "var_name": "Open loop",
-        "onEvent": "select_sim_type",
-        "selected": 1
-      }  
-}
-```
+
 ![Tutorial 1 animation](images/tutorial1/after_metric_colors.gif)
 
-Finally, we add a object to **mapMarkers** to define the file path for the Marker Attributes, in this case, metrices for performance evaluations. A CSV file is provided to the config:
-
-```csv
-year,prod,correlationcoefficient,kge,nashsutcliffe,lid,Area,Slope,t_trav,nRMSE,nMAE,timing,norm_bias,ppd,pt_change_vol
-2016,Q_ol,0.633,0.387,0.358,399598.000,336.699,0.055,14.230,0.009,0.006,0.000,0.197,-0.512,23.594
-2016,Q_ol,0.877,0.832,0.735,399711.000,909.086,0.148,38.310,0.009,0.005,2.000,0.079,0.050,10.563
-2017,Q_ol,0.896,0.856,0.795,399711.000,909.086,0.148,38.310,0.016,0.007,2.000,0.045,-0.203,9.426
-2016,Q_ol,0.919,0.578,0.773,483619.000,458.428,0.067,22.500,0.025,0.012,0.000,-0.146,-0.379,-27.398
-2017,Q_ol,0.591,0.511,0.112,483619.000,458.428,0.067,22.500,0.011,0.007,0.000,0.269,-0.238,26.640
-2016,Q_ol,0.869,0.436,0.610,434365.000,1667.954,0.080,43.980,0.028,0.013,1.000,-0.176,-0.531,-29.267
-2017,Q_ol,0.682,0.631,0.409,434365.000,1667.954,0.080,43.980,0.012,0.008,2.000,0.129,-0.240,14.206
-2016,Q_ol,0.872,0.555,0.680,434478.000,2359.481,0.116,70.140,0.019,0.009,2.000,-0.162,-0.211,-23.062
-2017,Q_ol,0.616,0.577,0.314,434478.000,2359.481,0.116,70.140,0.011,0.007,8.000,0.107,-0.286,9.210
-2016,Q_ol,0.860,0.657,0.707,434514.000,4032.614,0.139,80.270,0.013,0.006,3.000,-0.110,-0.184,-12.971
-2017,Q_ol,0.810,0.768,0.616,434514.000,4032.614,0.139,80.270,0.010,0.006,2.000,0.121,-0.065,12.561
-```
-**year**,**prod** which is variable name (or product name), **lid** (comID) are required for selecting marker attributes for color coding. At least one attributes should be provided in this CSV file for colorcoding the markers. Here is a table that describes the markerAttributes given above:
-
-| var_id                 | Description                       |
-|------------------------|-----------------------------------|
-| **year**               | Corresponding year for the metric |
-| **prod**               | Name of the product               |
-| **lid**                | LinkID as an identifier for comID |
-| correlationcoefficient | Correlation Coefficient           |
-| kge                    | Kling-Gupta Efficiency            |
-| nashsutcliffe          | Nash-Sutcliff Efficiency          |
-| Area                   | Upstream Area (km<sup>2</sup>)    |
-| Slope                  | Mean Slope of the basin           |
-| t_trav                 | Travel time (hr)                  |
-| nRMSE                  | Normalized Root mean Squred Error |
-| nMAE                   | Normalized Mean Absolute Error    |
-| timing                 | Timing difference of the peak     |
-| norm_bias              | Normalized Basia                  |
-| ppd                    | Percent peak difference           |
-| pt_change_vol          | Percent volume difference         |
 
 Let's say user wants to see the selected metric name and the value when hovering on the location. This can be done by modifying the tooltip object inside **markerAttrs** as follows:
 
