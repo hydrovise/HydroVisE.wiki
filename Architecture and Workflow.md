@@ -80,7 +80,7 @@ Table below describes the functionalities of control elements with reference to 
     <td>A list of contextual map layers and selected spatial data with hide/show options</td>
   </tr>
   <tr>
-    <td rowspan="4">Visualization</td>
+    <td rowspan="5">Visualization</td>
     <td>2</td>
     <td>Time-series plot toggler</td>
     <td>Hide/show timeseries canvas</td>
