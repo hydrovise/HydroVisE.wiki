@@ -10,6 +10,10 @@
 * [Configuration](https://github.com/njadid/HyGIS/wiki/Configuration)
 * [Quick Setup](https://github.com/njadid/HyGIS/wiki/Quick-Setup)
 
+Tutorials
+---
+* [Tutorial 1](https://github.com/njadid/HyGIS/wiki/Tutorial-1)
+* More tutorials will be added soon
 
 Example Use Cases
 ---
