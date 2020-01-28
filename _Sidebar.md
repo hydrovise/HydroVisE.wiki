@@ -9,6 +9,8 @@
   - [Data Sources](https://github.com/njadid/HyGIS/wiki/Data-Sources)
 * [Configuration](https://github.com/njadid/HyGIS/wiki/Configuration)
 * [Quick Setup](https://github.com/njadid/HyGIS/wiki/Quick-Setup)
+* [About](https://github.com/njadid/HyGIS/wiki/About)
+* [License](https://github.com/njadid/HyGIS/blob/master/LICENSE)
 
 Tutorials
 ---
@@ -24,9 +26,3 @@ Example Use Cases
 * Hydrologic Model Streamflow Forecasts Visualization
   - [Lead-time](https://github.com/njadid/HyGIS/wiki/Lead-Time)
   - [Issue-Time](https://github.com/njadid/HyGIS/wiki/Issue-Time)
-
-More
----
-* [Future Developments](https://github.com/njadid/HyGIS/wiki/Future-Developments)
-* [About](https://github.com/njadid/HyGIS/wiki/About)
-* [License](https://github.com/njadid/HyGIS/blob/master/LICENSE)
