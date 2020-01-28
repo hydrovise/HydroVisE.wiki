@@ -4,7 +4,7 @@ A **web-server**: For using HyGIS on a personal computer user needs to have a we
 
 ## Deployment
 
-Installation can be done by following the step-by-step instructions provided as below:
+Deployment can be done by following the step-by-step instructions provided as below:
 
 * Download the zip file of HyGIS from [**GitHub**](https://github.com/njadid/HyGIS)
 * Unzip the downloaded file "HyGIS-master" to local folder for the web-Server
