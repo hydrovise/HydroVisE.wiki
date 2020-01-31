@@ -1,3 +1,4 @@
+Recent advances the design of sensors and IoT (internet of Things) among other factors have facilitated deployment of new field sensors for measuring environmental data with lower cost and maintenance. Therefore, environmental field observation networks are growing rapidly. Visualization of the observations is a major part of the data life cycle. In this example, we provide an example visualization of USGS streamflow observation network in the state of Iowa. 
 
 Example implementation of HyGIS for real-time USGS data browser.
 

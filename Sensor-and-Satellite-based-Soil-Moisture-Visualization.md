@@ -1,4 +1,6 @@
- Example demo and **config** file for implemented HyGIS web-app for visualization of field sensor and multiple satellite-based soil moisture products
+Satellite remote sensing techniques have emerged in recent years for observation of different geophysical variables in global scale. However, similar to any measurement technique, the data provided by remote sensing techniques are also subject to uncertainty. For example, satellite-based soil moisture estimations are prone to more uncertainty in regions with dense vegetation. Therefore, evaluation is an important step for systematic application of these data products. In this example, we construct a HyGIS instance that allows evaluate satellite-based soil moisture with reference data in an interactive environment.   
+
+Example demo and **config** file for implemented HyGIS web-app for visualization of field sensor and multiple satellite-based soil moisture products
 
 ![Spatio-temporal visualization of field sensor and satellite-based soil moisture products](images/UseCaseDemos/SSMA_hygis.gif)
 
