@@ -1,1 +1,0 @@
-show screen gif of how to use the system
