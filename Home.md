@@ -1,5 +1,5 @@
 # Welcome to the HydroVisE wiki page!
-![**General layout for HydroVisE**](https://github.com/njadid/HydroVisE/wiki/images/logo/HydroVisE_logo.svg?sanitize=true)
+![**General layout for HydroVisE**](https://github.com/njadid/HydroVisE/wiki/images/logo/hydroviseLogo.svg?sanitize=true)
 
 This page provides brief information about HydroVisE.
 

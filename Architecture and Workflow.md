@@ -5,7 +5,7 @@
 [Goodalletal2008]: http://www.sciencedirect.com/science/article/pii/S1364815207000291 "Goodall et al. (2008)"
 HydroVisE is developed with a paradigm of modularity, usability, and scientific visualization of spatio-temporal data. The workflow diagram is shown in figure below.
 
-|<span style="display:block;text-align:center">![HydroVisE workflow](images/HydroVisE_diagram.png)</span>|
+|<span style="display:block;text-align:center">![HydroVisE workflow](images/diagram.png)</span>|
 |:--:|
 | **Workflow diagram of HydroVisE** - Red arrows show the initialization of the Graphical User Interface (GUI) after configuration. Black arrows show the relationship between user interactions in GUI, Modules, and data sources.|
 
@@ -139,7 +139,7 @@ Table above describes HydroVisE control elements corresponding to their element 
 ## Data
 The data organization for HydroVisE follows the concept of **Space-Time-Variable data cubes** (e.g. [Gray et al. (1997)][Grayetal1997], [Maidment and Morehouse (2002)][MaidmentMorehouse2002], [Goodall et al. (2008)][Goodalletal2008]). Data cubes are multi-dimensional conceptual cubes that can be used for organization of the data for efficient data queries for a specific variable at given location and time.
 
-|<span style="display:block;text-align:center;width:400;height:400;">![Space-Time-Variable data cubes implemented in HydroVisE](images/HydroVisE_data_cubes.png)</span>|
+|<span style="display:block;text-align:center;width:400;height:400;">![Space-Time-Variable data cubes implemented in HydroVisE](images/data_cubes.png)</span>|
 |:--:|
 | Space-Time-Variable data cubes implemented in HydroVisE - Depending on the user preference and needs, the atomic element of the data cube could have a value or an N-dimensional array.|
 
