@@ -1,4 +1,4 @@
-![**HydroVisE Logo**](images/logo/hydroVisELogo.svg)
+![**HydroVisE Logo**](images/logo/hydroviseLogo.svg)
 # HydroVisE
 
 
