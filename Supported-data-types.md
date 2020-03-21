@@ -1,4 +1,4 @@
-HyGIS support visualization of different data types that are listed in the table below:
+HydroVisE support visualization of different data types that are listed in the table below:
 
 <table class="tg">
   <tr>
@@ -36,7 +36,7 @@ HyGIS support visualization of different data types that are listed in the table
 </table>
 
 
-HyGIS supports CSV files that are the most common data format for time-series data. Currently, HyGIS supports **GeoJSON**, **KML**, and **KMZ** file formats for **Vector** spatial data. For **Raster** data types it only supports **GeoTIFF** data format.
+HydroVisE supports CSV files that are the most common data format for time-series data. Currently, HydroVisE supports **GeoJSON**, **KML**, and **KMZ** file formats for **Vector** spatial data. For **Raster** data types it only supports **GeoTIFF** data format.
 _Refer to description of each data type in this page to get more information on each data type._
 ## Comma Separated Value (CSV)
 Example CSV file for time-series data.

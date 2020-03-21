@@ -1,6 +1,6 @@
-Similar to [**Lead Time**](https://github.com/njadid/HyGIS/wiki/Lead-Time) case of streamflow forecasts, one may be interested in historical streamflow forecasts that are issued at different times. This analysis can help understand how streamflow forecast performance was in the past using different hydrologic models and rainfall products.
+Similar to [**Lead Time**](https://github.com/njadid/HydroVisE/wiki/Lead-Time) case of streamflow forecasts, one may be interested in historical streamflow forecasts that are issued at different times. This analysis can help understand how streamflow forecast performance was in the past using different hydrologic models and rainfall products.
 
-As shown in animation below, user can examine the hydrologic model predictions with respect to streamflow forecast issue times using HyGIS.
+As shown in animation below, user can examine the hydrologic model predictions with respect to streamflow forecast issue times using HydroVisE.
 
 ![Streamflow predictions at different issue times ](images/UseCaseDemos/issue_time.gif)
 
@@ -10,7 +10,7 @@ The **config** file for this example is provided below:
 ```json
 {
   "page":{
-    "title": "HyGIS - Hydrologic Forecast Visualization Issue Time"
+    "title": "HydroVisE - Hydrologic Forecast Visualization Issue Time"
   },
   "data_part": {
     "min_val": 2016,

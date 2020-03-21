@@ -1,6 +1,6 @@
-This tutorial shows an example of basic HyGIS configuration and deployment given in **example** folder in [**HyGIS GitHub repository**](https://github.com/njadid/HyGIS). In this example tutorial, we assume that user has Google Chrome and wants to deploy HyGIS for visualizing their data on web-browser.
+This tutorial shows an example of basic HydroVisE configuration and deployment given in **example** folder in [**HydroVisE GitHub repository**](https://github.com/njadid/HydroVisE). In this example tutorial, we assume that user has Google Chrome and wants to deploy HydroVisE for visualizing their data on web-browser.
 
-The objective of this tutorial is to describe basics of HyGIS data organization, configuration, and deployment.
+The objective of this tutorial is to describe basics of HydroVisE data organization, configuration, and deployment.
 
 First, we need a web-server.
 
@@ -17,16 +17,16 @@ Click on **Add app**
 
 ![web-server installation step 2](images/2020/01/web-server-installation-step-2.png)
 
-If you open this extension, a window will be shown as below. Choose the folder that you want to extract HyGIS zip folder.
+If you open this extension, a window will be shown as below. Choose the folder that you want to extract HydroVisE zip folder.
 
 ![Web-server for chrome](images/2020/01/web-server-for-chrome.png)
 
 
 ## Part 1
-### Example HyGIS configuration and deployment
+### Example HydroVisE configuration and deployment
 
 
-Let's download [HyGIS code's Zip file](https://github.com/njadid/HyGIS/archive/master.zip) and unzip its content to web-server's root location.
+Let's download [HydroVisE code's Zip file](https://github.com/njadid/HydroVisE/archive/master.zip) and unzip its content to web-server's root location.
 
 Let us start from an example of hydrologic model simulation and performance evaluations. For this example, we have selected Turkey River watershed located in North-East of the state of Iowa. As shown in the figure below, there are 7 USGS streamflow gauges inside this basin.
 
@@ -34,7 +34,7 @@ Let us start from an example of hydrologic model simulation and performance eval
 |:--:|
 | **Domain of interest:** Turkey River basin - Blue dots show the locations of USGS streamflow observations in this basin. River network is shown as light blue lines with different size that correspond to horton order. |
 
-Let's assume that user is interested in visualizing the streamflow data corresponding to each location shown in figure above. These locations are specified by **mapMarkers** in **HyGIS** config file. **mapMarkers** is a **geoJSON** file that contains geographic location of the markers along with CRS (Coordinate Reference System) that defines the georeference of the features inside the geometry collection. In this example, we use a geoJSON file as shown below:
+Let's assume that user is interested in visualizing the streamflow data corresponding to each location shown in figure above. These locations are specified by **mapMarkers** in **HydroVisE** config file. **mapMarkers** is a **geoJSON** file that contains geographic location of the markers along with CRS (Coordinate Reference System) that defines the georeference of the features inside the geometry collection. In this example, we use a geoJSON file as shown below:
 
 ```json
 {
@@ -62,7 +62,7 @@ In this example, file names are **comID**'s that relate the spatial location to 
 
 <code>timeseries/**year**/**var_name**/**comID**.csv</code>
 
-<code>NOTE: In this example, we have organized the data with folders and subfolders. But this is not a requirement for HyGIS as long as the file path template string is defined properly. </code>
+<code>NOTE: In this example, we have organized the data with folders and subfolders. But this is not a requirement for HydroVisE as long as the file path template string is defined properly. </code>
 
 In this example streamflow timeseries data are provided as CSV files with header names that are used in **traces** object inside **config** file.
 
@@ -88,7 +88,7 @@ Let's call our config filename as **"testconfig.json"** and put it in the **exam
 ```json
 {
   "page":{
-    "title": "HyGIS - Tutorial 1"
+    "title": "HydroVisE - Tutorial 1"
   },
   "map": {
     "center": [
@@ -300,7 +300,7 @@ Let's call our config filename as **"testconfig.json"** and put it in the **exam
 
 Try it yourself!
 
-Here is what this configuration setup for HyGIS looks like:
+Here is what this configuration setup for HydroVisE looks like:
 
 ![Tutorial 1 animation](images/tutorial1/markers_only.gif)
 
@@ -308,7 +308,7 @@ Here is what this configuration setup for HyGIS looks like:
 
 Now, let's say we have values that we can use for color-coding the markers and navigating over these values. For example, these values could be a hydrologic model's performance metrices.
 
-We can enable control elements for navigating over marker attributes (metrices) and variables (simulation types) by adding two objects (described in [Configuration](https://github.com/njadid/HyGIS/wiki/Configuration)).
+We can enable control elements for navigating over marker attributes (metrices) and variables (simulation types) by adding two objects (described in [Configuration](https://github.com/njadid/HydroVisE/wiki/Configuration)).
 
 First, we need to defvine the data source for marker Attributes inside **mapMarkers** object in the **config** file.
 

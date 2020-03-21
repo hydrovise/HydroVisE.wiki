@@ -1,15 +1,15 @@
 Recent advances the design of sensors and IoT (internet of Things) among other factors have facilitated deployment of new field sensors for measuring environmental data with lower cost and maintenance. Therefore, environmental field observation networks are growing rapidly. Visualization of the observations is a major part of the data life cycle. In this example, we provide an example visualization of USGS streamflow observation network in the state of Iowa. 
 
-Example implementation of HyGIS for real-time USGS data browser.
+Example implementation of HydroVisE for real-time USGS data browser.
 
 ![Real-time USGS Data Browser](images/UseCaseDemos/usgs_data_browser.gif)
 
-Here is an the corresponding **config** file for this web-based data browser deployed using HyGIS.
+Here is an the corresponding **config** file for this web-based data browser deployed using HydroVisE.
 
 ```JSON
 {
   "page":{
-    "title": "HyGIS - Real-Time USGS Streamflow Data Browser"
+    "title": "HydroVisE - Real-Time USGS Streamflow Data Browser"
   },
   "data_part": {
     "min_val": 1980,

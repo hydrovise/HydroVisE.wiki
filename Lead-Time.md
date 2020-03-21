@@ -1,6 +1,6 @@
 Hydrologic models use forecast rainfall for streamflow forecasts using hydrologic models. However, rainfall forecasts are subject to uncertainties. Here is an example for visualization of multiple streamflow forecasts using two hydrologic models. User can navigate over forecast lead times and visualize the streamflow time-series for multiple years and observation locations.
 
-As shown in animation below, user can examine the hydrologic model predictions with respect to streamflow forecast lead times using HyGIS.  
+As shown in animation below, user can examine the hydrologic model predictions with respect to streamflow forecast lead times using HydroVisE.  
 
 ![Real-time USGS Data Browser](images/UseCaseDemos/lead_time.gif)
 
@@ -9,7 +9,7 @@ The **config** file for this example is provided below:
 ```json
 {
   "page":{
-    "title": "HyGIS - Hydrologic Forecast Visualization Lead Time "
+    "title": "HydroVisE - Hydrologic Forecast Visualization Lead Time "
   },
   "data_part": {
     "min_val": 2016,

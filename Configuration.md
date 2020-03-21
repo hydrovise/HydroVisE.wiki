@@ -1,11 +1,11 @@
 [1top]: #
 
-HyGIS uses **Config** file for deployment, module interactions, and metadata. Information on this page will help a potential user build their own application using HyGIS by creating a **Config** file.
+HydroVisE uses **Config** file for deployment, module interactions, and metadata. Information on this page will help a potential user build their own application using HydroVisE by creating a **Config** file.
 
-As mentioned in [**Architecture and Workflow**](https://github.com/njadid/HyGIS/wiki/Architecture-and-Workflow/?target=_blank), control elements are generated dynamically depending on the **Config** file. Therefore, in this page we will first review the **static** components. Thereafter, dynamic components and extension modules are described.
+As mentioned in [**Architecture and Workflow**](https://github.com/njadid/HydroVisE/wiki/Architecture-and-Workflow/?target=_blank), control elements are generated dynamically depending on the **Config** file. Therefore, in this page we will first review the **static** components. Thereafter, dynamic components and extension modules are described.
 ___
 
-Config file is a nested JSON object structured based on HyGIS components. Parent objects in **Config** file are shown below:
+Config file is a nested JSON object structured based on HydroVisE components. Parent objects in **Config** file are shown below:
 
 Notes for users:
 - Config file should not have repetitive parent objects.
@@ -55,7 +55,7 @@ Each object is described by its name and relevant element in GUI in the table be
 
 ```JSON
 "page":{
-  "title": "Example HyGIS web-app title"
+  "title": "Example HydroVisE web-app title"
 }
 ```
 <code>NOTE: <br>
@@ -529,7 +529,7 @@ Tag Name  | Type  |  Description
 
 <span style="display:block;align:center;"><img src="images/configImages/outline_page_11.png" width="500"></span>
 
-This is the configuration object for contextual map layers in the map inventory. **Contextual Map Inventory** is a control element that contains a list of predefined GIS layers. Also, users can upload their GIS layers, supported by HyGIS, using this control element. Refer to [Supported Data Types](https://github.com/njadid/HyGIS/wiki/Supported-data-types) for data requirements.
+This is the configuration object for contextual map layers in the map inventory. **Contextual Map Inventory** is a control element that contains a list of predefined GIS layers. Also, users can upload their GIS layers, supported by HydroVisE, using this control element. Refer to [Supported Data Types](https://github.com/njadid/HydroVisE/wiki/Supported-data-types) for data requirements.
 
 
 ```JSON
@@ -586,7 +586,7 @@ Tag Name  | Type  |  Description
 --|---|--
 **center**  | Numeric Array  | An array of **[latitude, longitude]** for specifying center of the spatial domain of interest
 **defaultZoom**  |  Integer |  Default Zoom level when page is loaded
-**basemaplist**  | Object  | An object containing desired basemaps in the HyGIS - For more basemaps refer to [Leaflet basemap page](https://leaflet-extras.github.io/leaflet-providers/preview/)
+**basemaplist**  | Object  | An object containing desired basemaps in the HydroVisE - For more basemaps refer to [Leaflet basemap page](https://leaflet-extras.github.io/leaflet-providers/preview/)
 **basemapList._default_**  | Object  |  An object containing Leaflet basmeap properties
 **basemapList._default_.id**  | String  |  ID for internal recognition of the basemap and basemap selector control element  
 **basemapList._default_.url**  | String  |  The data source for the basemap PNG tile maps
