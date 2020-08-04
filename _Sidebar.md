@@ -9,7 +9,6 @@
   - [Data Sources](https://github.com/hydrovise/HydroVisE/wiki/Data-Sources)
 * [Configuration](https://github.com/hydrovise/HydroVisE/wiki/Configuration)
 * [Quick Setup](https://github.com/hydrovise/HydroVisE/wiki/Quick-Setup)
-* [About](https://github.com/hydrovise/HydroVisE/wiki/About)
 * [License](https://github.com/hydrovise/HydroVisE/blob/master/LICENSE)
 
 Tutorials
