@@ -6,7 +6,7 @@ A **web-server**: For using HydroVisE on a personal computer user needs to have 
 
 Deployment can be done by following the step-by-step instructions provided as below:
 
-* Download the zip file of HydroVisE from [**GitHub**](https://github.com/njadid/HydroVisE)
+* Download the zip file of HydroVisE from [**GitHub**](https://github.com/hydrovise/HydroVisE)
 * Unzip the downloaded file "HydroVisE-master" to local folder for the web-Server
-* Create a **JSON** config file with the desired functionalities described in [**Configuration**](https://github.com/njadid/HydroVisE/wiki/Configuration).
+* Create a **JSON** config file with the desired functionalities described in [**Configuration**](https://github.com/hydrovise/HydroVisE/wiki/Configuration).
 * Browse to <code>http://**your-web-server-address**/HydroVisE.html?config=testconfig.json</code> where your **your-web-server-address** is the URL that your web-server is configured.

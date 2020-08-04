@@ -1,5 +1,5 @@
-[1QuickSetup]: https://github.com/njadid/HydroVisE/wiki/Quick-Setup "Quick Setup"
-[1configRef]: https://github.com/njadid/HydroVisE/wiki/configuration "Configuration"
+[1QuickSetup]: https://github.com/hydrovise/HydroVisE/wiki/Quick-Setup "Quick Setup"
+[1configRef]: https://github.com/hydrovise/HydroVisE/wiki/configuration "Configuration"
 [Grayetal1997]: https://link.springer.com/article/10.1023%2FA%3A1009726021843 "Gray et al. (1997)"
 [MaidmentMorehouse2002]: https://books.google.com/books/about/Arc_Hydro.html?id=07vH7Sf0v6MC "Maidment and Morehouse (2002)"
 [Goodalletal2008]: http://www.sciencedirect.com/science/article/pii/S1364815207000291 "Goodall et al. (2008)"

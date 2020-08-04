@@ -2,7 +2,7 @@
 
 HydroVisE uses **Config** file for deployment, module interactions, and metadata. Information on this page will help a potential user build their own application using HydroVisE by creating a **Config** file.
 
-As mentioned in [**Architecture and Workflow**](https://github.com/njadid/HydroVisE/wiki/Architecture-and-Workflow/?target=_blank), control elements are generated dynamically depending on the **Config** file. Therefore, in this page we will first review the **static** components. Thereafter, dynamic components and extension modules are described.
+As mentioned in [**Architecture and Workflow**](https://github.com/hydrovise/HydroVisE/wiki/Architecture-and-Workflow/?target=_blank), control elements are generated dynamically depending on the **Config** file. Therefore, in this page we will first review the **static** components. Thereafter, dynamic components and extension modules are described.
 ___
 
 Config file is a nested JSON object structured based on HydroVisE components. Parent objects in **Config** file are shown below:
@@ -529,7 +529,7 @@ Tag Name  | Type  |  Description
 
 <span style="display:block;align:center;"><img src="images/configImages/outline_page_11.png" width="500"></span>
 
-This is the configuration object for contextual map layers in the map inventory. **Contextual Map Inventory** is a control element that contains a list of predefined GIS layers. Also, users can upload their GIS layers, supported by HydroVisE, using this control element. Refer to [Supported Data Types](https://github.com/njadid/HydroVisE/wiki/Supported-data-types) for data requirements.
+This is the configuration object for contextual map layers in the map inventory. **Contextual Map Inventory** is a control element that contains a list of predefined GIS layers. Also, users can upload their GIS layers, supported by HydroVisE, using this control element. Refer to [Supported Data Types](https://github.com/hydrovise/HydroVisE/wiki/Supported-data-types) for data requirements.
 
 
 ```JSON

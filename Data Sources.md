@@ -6,6 +6,6 @@ Furthermore, deployment of HydroVisE on Apache server can benefit from [GZipped]
 
 The network could be a local server or an http that points to a domain for example: <code>www.mydata.com/HydroVisE?config=myconfig.json </code>
 
-In summary, if users want to use external data (CORS enabled) services compatible with the required HydroVisE [data types](https://github.com/njadid/HydroVisE/wiki/Supported-data-types), they can define their data sources with an external URL that can be used as a template for data acquisition. One example for this type of data source could be NOAA's NCEI (National Center for Environmental Information) Data Service.
+In summary, if users want to use external data (CORS enabled) services compatible with the required HydroVisE [data types](https://github.com/hydrovise/HydroVisE/wiki/Supported-data-types), they can define their data sources with an external URL that can be used as a template for data acquisition. One example for this type of data source could be NOAA's NCEI (National Center for Environmental Information) Data Service.
 
 More data types will be supported for future releases.  

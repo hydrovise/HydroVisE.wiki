@@ -1,4 +1,4 @@
-This tutorial shows an example of basic HydroVisE configuration and deployment given in **example** folder in [**HydroVisE GitHub repository**](https://github.com/njadid/HydroVisE). In this example tutorial, we assume that user has Google Chrome and wants to deploy HydroVisE for visualizing their data on web-browser.
+This tutorial shows an example of basic HydroVisE configuration and deployment given in **example** folder in [**HydroVisE GitHub repository**](https://github.com/hydrovise/HydroVisE). In this example tutorial, we assume that user has Google Chrome and wants to deploy HydroVisE for visualizing their data on web-browser.
 
 The objective of this tutorial is to describe basics of HydroVisE data organization, configuration, and deployment.
 
@@ -27,7 +27,7 @@ If you open this extension, a window will be shown as below. Choose the folder t
 
 [**Live Demo**](http://hydrovise.com/app/?config=examples/tut1/config.json)
 
-Let's download [HydroVisE code's Zip file](https://github.com/njadid/HydroVisE/archive/master.zip) and unzip its content to web-server's root location.
+Let's download [HydroVisE code's Zip file](https://github.com/hydrovise/HydroVisE/archive/master.zip) and unzip its content to web-server's root location.
 
 Let us start from an example of hydrologic model simulation and performance evaluations. For this example, we have selected Turkey River watershed located in North-East of the state of Iowa. As shown in the figure below, there are 7 USGS streamflow gauges inside this basin.
 
@@ -309,7 +309,7 @@ Here is what this configuration setup for HydroVisE looks like:
 
 Now, let's say we have values that we can use for color-coding the markers and navigating over these values. For example, these values could be a hydrologic model's performance metrices.
 
-We can enable control elements for navigating over marker attributes (metrices) and variables (simulation types) by adding two objects (described in [Configuration](https://github.com/njadid/HydroVisE/wiki/Configuration)).
+We can enable control elements for navigating over marker attributes (metrices) and variables (simulation types) by adding two objects (described in [Configuration](https://github.com/hydrovise/HydroVisE/wiki/Configuration)).
 
 First, we need to defvine the data source for marker Attributes inside **mapMarkers** object in the **config** file.
 
