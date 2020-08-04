@@ -8,7 +8,7 @@ Here is the config file used for creating this instance of HydroVisE:
 ```json
 {
   "page":{
-    "title": "HydroVisE - Sensor and Satellite based Soil Moisture Visualization"
+    "title": "HydroVisE - Satellite and Model Soil Moisture Evaluation"
   },
   "data_part": {
     "min_val": 2015,
@@ -17,7 +17,132 @@ Here is the config file used for creating this instance of HydroVisE:
     "initial": 2015
   },
   "traces": {
-    "t1": {
+    "P10": {
+      "prod": "C1_1",
+      "x_name": "date",
+      "y_name": "tl",
+      "modEnabled": 0,
+      "dynamic":  0,
+      "ensemble": 0,
+      "template": {
+        "var": [
+          "yr",
+          "comID"
+        ],
+        "path_format": "http://s-iihr50.iihr.uiowa.edu/hydro-analytics.net/evapexdata/C1_1/upsc_tl/P10/{0}/{1}.csv"
+      },
+      "style": {
+        "type": "scatter",
+		"fill": "tonexty",
+		"fillcolor": "rgba(26,150,65,0)",
+        "mode": "lines",
+        "name": "P10",
+        "line": {
+          "color": "#6baed6"
+        }
+      }
+    },
+	"P25": {
+      "prod": "C1_1",
+      "x_name": "date",
+      "y_name": "tl",
+      "modEnabled": 0,
+      "dynamic":  0,
+      "ensemble": 0,
+      "template": {
+        "var": [
+          "yr",
+          "comID"
+        ],
+        "path_format": "http://s-iihr50.iihr.uiowa.edu/hydro-analytics.net/evapexdata/C1_1/upsc_tl/P25/{0}/{1}.csv"
+      },
+      "style": {
+        "type": "scatter",
+		"fill": "tonexty",
+        "mode": "lines",
+        "name": "P25",
+		"fillcolor":"#deebf7",
+        "line": {
+          "color": "#deebf7"
+        }
+      }
+    },
+	"P50": {
+      "prod": "C1_1",
+      "x_name": "date",
+      "y_name": "tl",
+      "modEnabled": 0,
+      "dynamic":  0,
+      "ensemble": 0,
+      "template": {
+        "var": [
+          "yr",
+          "comID"
+        ],
+        "path_format": "http://s-iihr50.iihr.uiowa.edu/hydro-analytics.net/evapexdata/C1_1/upsc_tl/P50/{0}/{1}.csv"
+      },
+      "style": {
+        "type": "scatter",
+		"fill": "tonexty",
+		"fillcolor":"#3182bd",
+        "name": "P50",
+        "line": {
+          "color": "blue"
+        }
+      }
+    },
+	"P75": {
+      "prod": "C1_1",
+      "x_name": "date",
+      "y_name": "tl",
+      "modEnabled": 0,
+      "dynamic":  0,
+      "ensemble": 0,
+      "template": {
+        "var": [
+          "yr",
+          "comID"
+        ],
+        "path_format": "http://s-iihr50.iihr.uiowa.edu/hydro-analytics.net/evapexdata/C1_1/upsc_tl/P75/{0}/{1}.csv"
+      },
+      "style": {
+        "type": "scatter",
+		"fill": "tonexty",
+		"fillcolor":"#3182bd",
+        "mode": "lines",
+        "name": "P75",
+        "line": {
+          "color": "#deebf7"
+        }
+      }
+    },
+	"P90": {
+      "prod": "C1_1",
+      "x_name": "date",
+      "y_name": "tl",
+      "modEnabled": 0,
+      "dynamic":  0,
+      "ensemble": 0,
+      "template": {
+        "var": [
+          "yr",
+          "comID"
+        ],
+        "path_format": "http://s-iihr50.iihr.uiowa.edu/hydro-analytics.net/evapexdata/C1_1/upsc_tl/P90/{0}/{1}.csv"
+      },
+      "style": {
+        "type": "scatter",
+		"fill": "tonexty",
+        "mode": "lines",
+        "name": "P90",
+		"fillcolor":"#deebf7",
+        "line": {
+          "color": "#6baed6"
+        }
+      }
+    },
+	"t7": {
+      "prod": "sm",
       "template": {
         "var": [
           "yr",
@@ -27,122 +152,21 @@ Here is the config file used for creating this instance of HydroVisE:
       },
       "dynamic": 0,
       "group": 0,
-      "prod": "sm",
-      "extension": ".csv",
       "modeEnabled": false,
       "x_name": "dt",
       "y_name": "sm",
       "style": {
         "type": "scattergl",
         "mode": "markers",
+		"yaxis":"y2",
         "name": "SMAP L3",
         "line": {
-          "width": 2,
+          "width": 3,
           "color": "red"
         }
       }
     },
-    "t2": {
-      "template": {
-        "var": [
-          "yr",
-          "comID"
-        ],
-        "path_format": "http://s-iihr50.iihr.uiowa.edu/hydro-analytics.net/services/get_smap.php?path=smos/{0}/{1}"
-      },
-      "dynamic": 0,
-      "group": 0,
-      "prod": "sm",
-      "extension": ".csv",
-      "modeEnabled": false,
-      "x_name": "dt",
-      "y_name": "sm",
-      "style": {
-        "type": "scattergl",
-        "mode": "markers",
-        "name": "SMOS Soil Moisture",
-        "line": {
-          "width": 2,
-          "color": "blue"
-        }
-      }
-    },
-    "t3": {
-      "template": {
-        "var": [
-          "yr",
-          "comID"
-        ],
-        "path_format": "http://s-iihr50.iihr.uiowa.edu/hydro-analytics.net/services/get_smap.php?path=smap_l4_surface/{0}/{1}"
-      },
-      "dynamic": 0,
-      "group": 0,
-      "prod": "sm",
-      "extension": ".csv",
-      "modeEnabled": false,
-      "x_name": "dt",
-      "y_name": "sm",
-      "style": {
-        "type": "scattergl",
-        "mode": "markers",
-        "name": "SMAP L4 Surface",
-        "line": {
-          "width": 2,
-          "color": "#9DFF46"
-        }
-      }
-    },
-    "t4": {
-      "template": {
-        "var": [
-          "yr",
-          "comID"
-        ],
-        "path_format": "http://s-iihr50.iihr.uiowa.edu/hydro-analytics.net/services/get_smap.php?path=smap_l4_rootzone/{0}/{1}"
-      },
-      "dynamic": 0,
-      "group": 0,
-      "prod": "sm",
-      "extension": ".csv",
-      "modeEnabled": false,
-      "x_name": "dt",
-      "y_name": "sm",
-      "style": {
-        "type": "scattergl",
-        "mode": "markers",
-        "name": "SMAP L4 Rootzone",
-        "line": {
-          "width": 2,
-          "color": "#59BA02"
-        }
-      }
-    },
-    "t5": {
-      "template": {
-        "var": [
-          "yr",
-          "comID"
-        ],
-        "path_format": "http://s-iihr50.iihr.uiowa.edu/hydro-analytics.net/services/get_smap.php?path=smap_l4_profile/{0}/{1}"
-      },
-      "dynamic": 0,
-      "group": 0,
-      "prod": "sm",
-      "extension": ".csv",
-      "modeEnabled": false,
-      "x_name": "dt",
-      "y_name": "sm",
-      "style": {
-        "type": "scattergl",
-        "mode": "markers",
-        "name": "SMAP L4 Profile",
-        "line": {
-          "width": 2,
-          "color": "#2F6300"
-        }
-      }
-    },
-    "t6": {
+	"t8": {
       "template": {
         "var": [
           "yr",
@@ -153,24 +177,49 @@ Here is the config file used for creating this instance of HydroVisE:
       "dynamic": 0,
       "group": 0,
       "prod": "sm",
-      "extension": "",
       "modeEnabled": false,
       "x_name": "dt",
       "y_name": "sm",
       "style": {
         "type": "scattergl",
         "mode": "markers",
-        "name": "Gage Soil Moisture",
+        "name": "Sensor Soil Moisture",
         "line": {
           "width": 2,
           "color": "black"
-        }
+        },
+		"yaxis":"y2"
+      }
+    },
+    "t9": {
+      "template": {
+        "var": [
+          "yr",
+          "comID"
+        ],
+        "path_format": "http://s-iihr50.iihr.uiowa.edu/hydro-analytics.net/services/get_smap.php?path=smos/{0}/{1}"
+      },
+      "dynamic": 0,
+      "group": 0,
+      "prod": "sm",
+      "modeEnabled": false,
+      "x_name": "dt",
+      "y_name": "sm",
+      "style": {
+        "type": "scattergl",
+        "mode": "markers",
+        "name": "SMOS Soil Moisture",
+        "line": {
+          "width": 2,
+          "color": "orange"
+        },
+		"yaxis":"y2"
       }
     }
   },
   "plotlyLayout": {
     "margin": {
-      "l": 100,
+      "l": 80,
       "r": 80,
       "b": 70,
       "t": 50,
@@ -205,7 +254,7 @@ Here is the config file used for creating this instance of HydroVisE:
       "type": "date"
     },
     "yaxis": {
-      "title": "Soil Moisture (cm<sup>3</sup>/cm<sup>3</sup>)",
+      "title": "Model Storage (m)",
       "titlefont": {
         "size": 18,
         "color": "#1c1c1c"
@@ -218,11 +267,62 @@ Here is the config file used for creating this instance of HydroVisE:
       "rangemode": "tozero",
       "hoverformat": ".1f"
     },
-    "plot_bgcolor": "#fff",
+    "yaxis2": {
+      "title": "Satellite SM (cm<sup>3</sup>/cm<sup>3</sup>)",
+      "overlaying": "y",
+      "titlefont": {
+        "size": 18,
+        "color": "#1c1c1c"
+      },
+      "tickfont": {
+        "size": 18,
+        "color": "black"
+      },
+      "rangemode": "tozero",
+      "hoverformat": ".1f",
+      "side": "right"
+    },
+	"plot_bgcolor": "#fff",
     "paper_bgcolor": "#eee",
     "hovermode": "closest",
+    "updatemenus": [
+      {
+        "buttons": [],
+        "direction": "left",
+        "pad": {
+          "r": 10,
+          "t": 10
+        },
+        "showactive": true,
+        "type": "buttons",
+        "x": 0,
+        "xanchor": "left",
+        "y": 1.15,
+        "yanchor": "top"
+      }
+    ],
     "initMD": "-04-01 00:00:00",
-    "finalMD": "-10-01 00:00:00"
+    "finalMD": "-11-01 00:00:00",
+	"displayModeBar": true
+  },
+  "timeSelectorLayout": {
+    "margin": {
+      "l": 100,
+      "r": 80,
+      "b": 30,
+      "t": 10,
+      "pad": 0
+    },
+    "yaxis": {
+      "fixedrange": true,
+      "visible": false,
+      "autorange": true
+    },
+    "xaxis": {
+      "type": "date"
+    },
+    "autosize": true,
+    "paper_bgcolor": "#ccc"
   },
   "controls": {
     "baseMapType": {
@@ -254,18 +354,32 @@ Here is the config file used for creating this instance of HydroVisE:
   },
   "mapLayers": {
     "smGages.geojson": {
-      "fnPath": "data/staticLayers/kmls/smGages.geojson",
+      "fnPath": "http://s-iihr50.iihr.uiowa.edu/hygis-dev/data/staticLayers/kmls/smGages.geojson",
       "fn": "smGages.geojson",
       "var_name": "Soil Moisture Gage",
       "onEvent": "toggLyrStd",
-      "selected": false
+      "selected": true
     },
     "IACounties.geojson": {
-      "fnPath": "data/staticLayers/kmls/IACounties.geojson",
+      "fnPath": "http://s-iihr50.iihr.uiowa.edu/hygis-dev/data/staticLayers/kmls/IACounties.geojson",
       "fn": "IACounties.geojson",
       "var_name": "IA Counties",
       "onEvent": "toggLyrStd",
       "selected": false
+    },
+	"IFC_domain.geojson": {
+      "fnPath": "http://s-iihr50.iihr.uiowa.edu/hygis-dev/data/staticLayers/kmls/IFC_domain.geojson",
+      "fn": "IFC_domain.geojson",
+      "var_name": "Model Domain",
+      "onEvent": "toggLyrStd",
+      "selected": false,
+	  "style":{
+	    "fillOpacity": 0,
+        "stroke": true,
+        "color": "black",
+        "fill": false,
+        "weight": 3
+	  }
     }
   },
   "map": {
@@ -285,7 +399,7 @@ Here is the config file used for creating this instance of HydroVisE:
     }
   },
   "mapMarkers": {
-    "fnPath": "configs/project4/smap_grid.geojson",
+    "fnPath": "http://s-iihr50.iihr.uiowa.edu/hydro-analytics.net/configs/project4/smap_grid.geojson",
     "geomType": "grid",
     "alias": "SMAP Grid",
     "extension": "geojson",
@@ -317,7 +431,9 @@ Here is the config file used for creating this instance of HydroVisE:
       },
       "format": "",
       "propertires": [
-        "grid_xy"
+        "grid_xy",
+        "area",
+        "metric"
       ]
     },
     "style": {
@@ -329,44 +445,94 @@ Here is the config file used for creating this instance of HydroVisE:
     }
   },
   "spatialData": {
-    "SMAP": {
-      "fnPath": "SpatialData/SMAPL3v2",
-      "extension": ".tif",
-      "name": "SMAP",
-      "timestamps": {
-        "fnPath": "SpatialData/timestamps/SMAPL3v2.json",
-        "extension": "json"
-      },
+    "SMAP":{
+		"pathTemplate":{
+			"var":["unix_time"],
+			"path_format":"http://s-iihr50.iihr.uiowa.edu/hydro-analytics.net/SpatialData/SMAPL3v2/{0}.tif"
+		},
+		"name":"SMAP",
+		"timestamps":{
+			"fnPath":"http://s-iihr50.iihr.uiowa.edu/hydro-analytics.net/SpatialData/timestamps/SMAPL3v2.json",
+			"extension":"json"
+		},
+		"style":{
+			"nBins":5,
+			"method":"equidistant",
+			"range":[0,0.5],
+			"classes":[0, 0.05, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4,0.45, 0.5],
+			"labels":[0,"", 0.1,"", 0.2,"",  0.3,"", 0.4, ""],
+			"colorPalette":"YlGnBu",
+			"title":"SMAP L3 Soil Moisture (cm3/cm3)"
+		}
+	},
+	"Model_P50": {
+		"pathTemplate": {
+			"var": [
+			  "unix_time"
+			],
+			"path_format": "http://s-iihr50.iihr.uiowa.edu/hydro-analytics.net/evapexdata/C1_1/GeoTiff/Tl/P50_{0}.tif"
+		},
+		"name": "Model SM (P50)",
+		"timestamps": {
+		"fnPath": "http://s-iihr50.iihr.uiowa.edu/hydro-analytics.net/evapexdata/C1_1/GeoTiff/tl_p50_timestamp.json",
+		"extension": "json"
+		},
 		"style":{
 			"nBins": 5,
 			"method": "equidistant",
-			"range" :[0, 0.5],
-			"colorPalette":["#fafa6e", "#003d89"],
-			"title": "SMAP Soil Moisture (cm3/cm3)"
+			"range" :[0, 0.1],
+			"classes":[0,0.01, 0.02, 0.03,  0.04,0.05,  0.06, 0.07, 0.08, 0.09, 0.1],
+			"labels":[0, "", 0.02, "",  0.04,"",  0.06,"", 0.08, ""],
+			"colorPalette":"YlGnBu",
+			"title": "Model Median Soil Moisture (m)"
 		}
-    }
+    },
+	"MRMS":{
+		"geom": {
+			"fnPath": "http://s-iihr50.iihr.uiowa.edu/hygis-dev/configs/project3/mrms_grid.pbf",
+			"fn": "mrms_grid.pbf",
+			"alias": "MRMS Grid",
+			"extension": "pbf",
+			"geomType":"Polygon",
+			"defaultStyle": {
+				"weight": 2,
+				"opacity": 1,
+				"color": "black",
+				"dashArray": "3",
+				"fillOpacity": 0.7,
+				"fillColor": "black"
+			}
+		},
+		"animation":true,
+		"webGLRenderer":true,
+		"pathTemplate":{
+			"var":[
+				"unix_time"
+			],
+			"path_format":"http://s-iihr50.iihr.uiowa.edu/hydro-analytics.net/SpatialData/bin_precip_mrms/{0}"
+		},
+		"style":{
+			"color": "{r:1,g:1,b:1,a:0}"
+		},
+		"dataType": "binary",
+		"name": "MRMS",
+		"timestamps":{
+			"fnPath":"http://s-iihr50.iihr.uiowa.edu/hydro-analytics.net/SpatialData/timestamps/mrms_timestamps.json",
+			"extension":"json"
+		},
+		"dynStyle":{
+			"classes":[0, 1, 5, 10, 15, 20, 25, 30, 35, 40,45,50, 60],
+			"labels":[0, 1, 5, 10, 15, 20, 25, 30, 35, 40,45,50],
+			"method":"equidistant",
+			"colorPalette":["#C5FCE5","#54CFFE", "#09A2D2", "#DBFF9B", "#ADFD04", "#55BB00", "#FEFF71", "#F7E300", "#E79903", "#EF2E22", "#A80100", "#382600"],
+			"title":"MRMS Rainfall (mm)"
+		}
+	}
   },
-  "timeSelectorLayout": {
-    "margin": {
-      "l": 100,
-      "r": 80,
-      "b": 30,
-      "t": 10,
-      "pad": 0
-    },
-    "yaxis": {
-      "fixedrange": true,
-      "visible": false,
-      "autorange": true
-    },
-    "xaxis": {
-      "type": "date"
-    },
-    "autosize": true,
-    "paper_bgcolor": "#ccc"
+  "timeSelectorLayout":{"margin":{"l":100,"r":80,"b":30,"t":10,"pad":0},"yaxis":{"fixedrange":true,"visible":false,"autorange":true},"xaxis":{"type":"date"},"autosize":true,"paper_bgcolor":"#ccc"
   },
   "customBaseMap": {
-    "url": "data/staticLayers/kmls/ifc_net3_simp.geojson",
+    "url": "http://s-iihr50.iihr.uiowa.edu/hydro-analytics.net/data/staticLayers/kmls/ifc_net3_simp.geojson",
     "name" : "River Network",
     "colors": {
       "3": "#00e4ff",

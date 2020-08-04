@@ -68,75 +68,6 @@ The **config** file for this demo is given below:
         }
       }
     },
-    "t3": {
-      "prod": "Q_assim",
-      "x_name": "dt",
-      "y_name": "Q",
-      "dynamic":  0,
-      "ensemble": 0,
-      "modEnabled": 1,
-      "template": {
-        "var": [
-          "yr",
-          "comID"
-        ],
-        "path_format": "http://s-iihr50.iihr.uiowa.edu/smap/demo/platformdata/{0}/Q_assim_norm_v2/{1}.csv"
-      },
-      "style": {
-        "type": "scattergl",
-        "mode": "lines",
-        "name": "SMAP V2",
-        "line": {
-          "color": "#b2182b"
-        }
-      }
-    },
-    "t4": {
-      "prod": "Q_assim_smos",
-      "x_name": "dt",
-      "y_name": "Q",
-      "dynamic":  0,
-      "ensemble": 0,
-      "modEnabled": 1,
-      "template": {
-        "var": [
-          "yr",
-          "comID"
-        ],
-        "path_format": "http://s-iihr50.iihr.uiowa.edu/smap/demo/platformdata/{0}/Q_assim_smos/{1}.csv"
-      },
-      "style": {
-        "type": "scattergl",
-        "mode": "lines",
-        "name": "SMOS",		
-        "line": {
-          "color": "#1b7837"
-        }
-      }
-    },
-    "t5": {
-      "prod": "EnKF_N30",
-      "x_name": "dt",
-      "y_name": "Q",
-      "dynamic":  0,
-      "ensemble": 0,
-      "modEnabled": 1,
-      "template": {
-        "var": [
-          "yr",
-          "comID"
-        ],
-        "path_format": "http://s-iihr50.iihr.uiowa.edu/smap/demo/platformdata/{0}/EnKF_IA30ConstVar/{1}.csv"
-      },
-      "style": {
-        "type": "scattergl",
-        "mode": "lines",
-        "name": "SMAP V2 EnKF",
-        "line": {
-          "color": "#d6604d"
-        }
-      }
-    },
     "t6": {
       "prod": "EnKF_N30_varvar",
       "x_name": "dt",
@@ -154,55 +85,9 @@ The **config** file for this demo is given below:
       "style": {
         "type": "scattergl",
         "mode": "lines",
-        "name": "SMAP V2 EnKFV",
+        "name": "SMAP EnKFV",
         "line": {
-          "color": "#f4a582"
-        }
-      }
-    },
-    "t7": {
-      "prod": "EnKF_IA30ConstVar_SMOS",
-      "x_name": "dt",
-      "y_name": "Q",
-      "dynamic":  0,
-      "ensemble": 0,
-      "modEnabled": 1,
-      "template": {
-        "var": [
-          "yr",
-          "comID"
-        ],
-        "path_format": "http://s-iihr50.iihr.uiowa.edu/smap/demo/platformdata/{0}/EnKF_IA30ConstVar_SMOS/{1}.csv"
-      },
-      "style": {
-        "type": "scattergl",
-        "mode": "lines",
-        "name": "SMOS EnKF",
-        "line": {
-          "color": "#5aae61"
-        }
-      }
-    },
-    "t8": {
-      "prod": "EnKF_IA30VarVar_SMOS",
-      "x_name": "dt",
-      "y_name": "Q",
-      "dynamic":  0,
-      "ensemble": 0,
-      "modEnabled": 1,
-      "template": {
-        "var": [
-          "yr",
-          "comID"
-        ],
-        "path_format": "http://s-iihr50.iihr.uiowa.edu/smap/demo/platformdata/{0}/EnKF_IA30VarVar_SMOS/{1}.csv"
-      },
-      "style": {
-        "type": "scattergl",
-        "mode": "lines",
-        "name": "SMOS EnKFV",
-        "line": {
-          "color": "#a6dba0"
+          "color": "red"
         }
       }
     }
@@ -227,7 +112,7 @@ The **config** file for this demo is given below:
     }
   },  
   "horizontalGrid": {
-    "filename": "./data/sig_stage_flow_usgs.csv",
+    "filename": "http://s-iihr50.iihr.uiowa.edu/hydro-analytics.net/data/sig_stage_flow_usgs.csv",
     "comID": "link_id",
     "unit_convert": 0.0283168,
     "style": {
@@ -259,13 +144,13 @@ The **config** file for this demo is given below:
     }
   },
   "mapMarkers": {
-    "fnPath": "lid_usgs.geojson",
+    "fnPath": "http://s-iihr50.iihr.uiowa.edu/hygis-dev/configs/smap/lid_usgs.geojson",
     "comIDName": "lid",
     "geomType":"point",
     "markerAttrs": {
       "template": {
         "var": [],
-        "path_format": "configs/smap/df_final_new.csv"
+        "path_format": "http://s-iihr50.iihr.uiowa.edu/hygis-dev/configs/smap/df_final_multiProd.csv"
       },
       "comID": "lid"
     },
@@ -274,31 +159,25 @@ The **config** file for this demo is given below:
     },
     "plotTitle": {
       "template": {
-        "var": ["usgs_name","area"],
+        "var": ["USGS_name","Area"],
         "format": "{0}<br>Area: {1} km<sup>2</sup>"
       }
     },
     "tooltip": {
       "template": {
         "var": [
-          "usgs_name",
-          "area",
+          "USGS_name",
+          "Area",
 		  "metricName",
 		  "metric"
         ],
         "format": "<b>USGS Name:</b><br> {0}<br><b>Area: </b>{1} km<sup>2</sup><br><b>{2}:</b>{3}"
-      },
-      "format": "",
-      "propertires": [
-        "usgs_id",
-        "area",
-        "metric"
-      ]
+      }
     },
     "additionalShapes":{
       "template": {
         "var": ["comID"],
-        "format": "./services/get_boundary.php?id={0}"
+        "format": "http://s-iihr50.iihr.uiowa.edu/hygis-dev/services/get_boundary.php?id={0}"
       }
     }
   },
@@ -310,19 +189,19 @@ The **config** file for this demo is given below:
         "onEvent": "selectMetric",
         "selected": 1,
         "colorPalette": ["#ffffcc","#ffeda0","#fed976","#feb24c","#fd8d3c","#fc4e2a","#e31a1c","#bd0026","#800026"],
-        "nBins": 11,
+		"classes":[-0.1, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1],
+		"labels":[-0.1, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9],
         "method": "equidistant",
-        "range": [-0.1, 1]
+		"decimals": 2
       },
       "correlationcoefficient": {
         "var_id": "correlationcoefficient",
         "var_name": "Correlation",
         "onEvent": "selectMetric",
         "selected": 0,
-        "colorPalette": ["#003a00", "#20600a", "#438815", "#6cb23e", "#99dc6c", "#fbb9e8", "#f67bcd", "#dd439b", "#af1d6b", "#7a0040"],
-        "nBins": 10,
-        "method": "equidistant",
-        "range" :[-1, 1],
+        "colorPalette": ["#00429d", "#3c8ebc", "#78d9db", "#abffe8", "#d5ffe4", "#ffffe0","#ffffe0", "#ff99ac", "#ff3378", "#e90057", "#be0048", "#93003a"],
+        "classes":[-1, -0.8, -0.6, -0.4, -0.2, 0.0, 0.2, 0.4, 0.6, 0.8, 1],
+		"labels":[-1, -0.8, -0.6, -0.4, -0.2, 0, 0.2, 0.4, 0.6, 0.8],
 		"decimals": 2
       },
       "nRMSE": {
@@ -330,11 +209,10 @@ The **config** file for this demo is given below:
         "var_name": "nRMSE",
         "onEvent": "selectMetric",
         "selected": 0,
-        "colorPalette": ["#FFFFCC","#FDFF46","#FFAD2F","#CD3232", "#800000"],
-        "nBins": 10,
-        "method": "equidistant",
-        "range" :[0, 0.025],
-        "decimals": 3
+        "colorPalette": ["#e2f2fd", "#cae3fc", "#b3d5fb", "#9bc6fa", "#84b7f9", "#6ba2ed", "#5087d5", "#356cbd", "#1b50a5", "#00358d"],
+        "decimals": 3,
+		"classes":[0, 0.0025, 0.005, 0.0075, 0.01, 0.0125, 0.015, 0.0175, 0.025],
+		"labels":[0, 0.0025, 0.005, 0.0075, 0.01, 0.0125, 0.015, 0.0175, 0.02]
       },
       "nMAE": {
         "var_id": "nMAE",
@@ -345,37 +223,38 @@ The **config** file for this demo is given below:
         "nBins": 10,
         "method": "quantiles",
         "range" :[0, 0.025],
-        "decimals": 3
+        "decimals": 3,
+		"classes":[0, 0.0025, 0.005, 0.0075, 0.01, 0.0125, 0.015, 0.0175, 0.025],
+		"labels":[0, 0.0025, 0.005, 0.0075, 0.010, 0.0125, 0.015, 0.0175, 0.020]
       },
       "timing": {
         "var_id": "timing",
-        "var_name": "Timing",
+        "var_name": "&#x0394T (hr)",
         "onEvent": "selectMetric",
         "selected": 0,
-        "colorPalette": ["#0000d8", "#502ef4", "#8652ff", "#b476ff", "#dd9aff", "#ffffff", "#ffffff", "#fc9e80", "#fe6843", "#f50d08", "#c20000", "#8f0000"],
-        "nBins": 12,
+        "colorPalette": ["#0034c5", "#4e58c1", "#7178cb", "#8f98d7", "#acbae4", "#c9dcf1", "#ffd3bf", "#ffa59e", "#f4777f", "#dd4c65", "#be214d", "#93003a"],
         "method": "equidistant",
-        "range" :[-12, 12]
+		"classes":[-12, -10, -8, -6, -4, -2, 0, 2, 4, 6, 8, 10, 12],
+		"labels":[-12, -10, -8, -6, -4, -2, 0, 2, 4, 6, 8, 10]
       },
       "ppd": {
         "var_id": "ppd",
-        "var_name": "%Peak Dif",
+        "var_name": "Peak Dif Ratio",
         "onEvent": "selectMetric",
         "selected": 0,
-        "colorPalette": ["#1d006e", "#4a2790", "#724eae", "#9877c7", "#bca2dc", "#ffffff", "#ffffff", "#ffa38b", "#f37457", "#d9492f", "#b51f10", "#870000"],
-        "nBins": 12,
+        "colorPalette": ["#0034c5", "#4e58c1", "#7178cb", "#8f98d7", "#acbae4", "#c9dcf1", "#ffd3bf", "#ffa59e", "#f4777f", "#dd4c65", "#be214d", "#93003a"],
         "method": "equidistant",
-        "range" :[-1.2, 1.2]
+		"classes":[-1.2, -1.0, -0.8, -0.6, -0.4, -0.2, 0, 0.2, 0.4, 0.6, 0.8, 1.0, 1.2],
+		"labels":[-1.2, -1.0, -0.8, -0.6, -0.4, -0.2, 0, 0.2, 0.4, 0.6, 0.8, 1.0]
       },
       "pt_change_vol": {
         "var_id": "pt_change_vol",
         "var_name": "%Vol Dif",
         "onEvent": "selectMetric",
         "selected": 0,
-        "colorPalette": ["#0000FF","#4040FF","8080FF","#bfbfFF","#ffffFF","#ffffFF","#f4a582", "#d6604d","#b2182b","#67001f"],
-        "nBins": 12,
-        "method": "equidistant",
-        "range" :[-120, 120]
+        "colorPalette": ["#b5001f", "#d43725", "#ec5f3c", "#fe8760", "#ffb293", "#ffdac8", "#cee6dc", "#9fcdb9", "#73b394", "#4a996d", "#257e44", "#006310"],
+		"classes":[-120, -100, -80, -60, -40, -20, 0, 20, 40, 60, 80, 100, 120],
+		"labels":[-120, -100, -80, -60, -40, -20, 0, 20, 40, 60, 80, 100]
       }
     },
     "prod": {
@@ -385,42 +264,12 @@ The **config** file for this demo is given below:
         "onEvent": "select_sim_type",
         "selected": 1
       },
-      "Q_assim_norm_v2": {
-        "var_id": "Q_assim_norm_v2",
-        "var_name": "SMAP V2",
-        "onEvent": "select_sim_type",
-        "selected": 0
-      },
-      "Q_assim_smos": {
-        "var_id": "Q_assim_smos",
-        "var_name": "SMOS",
-        "onEvent": "select_sim_type",
-        "selected": 0
-      },
-		"EnKF_N30": {
-        "var_id": "EnKF_N30",
-        "var_name": "SMAP EnKF",
-        "onEvent": "select_sim_type",
-        "selected": 0
-      },
 	"EnKF_N30_var": {
         "var_id": "EnKF_N30_var",
         "var_name": "SMAP EnKFV",
         "onEvent": "select_sim_type",
         "selected": 0
-      },
-	"EnKF_N30_SMOS_varvar": {
-		"var_id": "EnKF_N30_SMOS_varvar",
-		"var_name": "SMOS EnKFV",
-		"onEvent": "select_sim_type",
-		"selected": 0
-	  },
-	"EnKF_N30_SMOS_CONST": {
-		"var_id": "EnKF_N30_SMOS_CONST",
-		"var_name": "SMOS EnKF",
-		"onEvent": "select_sim_type",
-		"selected": 0
-	  }
+      }
     },
     "baseMapType": {
       "v1": {
@@ -524,53 +373,48 @@ The **config** file for this demo is given below:
   },
   "mapLayers": {
     "ifc_rvr.geojson": {
-      "fnPath": "data/staticLayers/kmls/ifc_rvr.geojson",
+      "fnPath": "http://s-iihr50.iihr.uiowa.edu/hygis-dev/data/staticLayers/kmls/ifc_rvr.geojson",
       "fn": "ifc_rvr.geojson",
       "var_name": "IFC Bridge Sensor",
       "onEvent": "toggLyrStd",
       "selected": false
     },
     "eqd_nexrad.kmz": {
-      "fnPath": "data/staticLayers/kmls/eqd_nexrad.kmz",
+      "fnPath": "http://s-iihr50.iihr.uiowa.edu/hygis-dev/data/staticLayers/kmls/eqd_nexrad.kmz",
       "fn": "eqd_nexrad.kmz",
       "var_name": "Thiessen Polygon",
       "onEvent": "toggLyrStd",
       "selected": false
     },
     "nexrad_150_wgs84.kmz": {
-      "fnPath": "data/staticLayers/kmls/nexrad_150_wgs84.kmz",
+      "fnPath": "http://s-iihr50.iihr.uiowa.edu/hygis-dev/data/staticLayers/kmls/nexrad_150_wgs84.kmz",
       "fn": "nexrad_150_wgs84.kmz",
       "var_name": "NEXRAD 150 km",
       "onEvent": "toggLyrStd",
       "selected": false
     },
     "nexrad230km.kmz": {
-      "fnPath": "data/staticLayers/kmls/nexrad230km.kmz",
+      "fnPath": "http://s-iihr50.iihr.uiowa.edu/hygis-dev/data/staticLayers/kmls/nexrad230km.kmz",
       "fn": "nexrad230km.kmz",
       "var_name": "NEXRAD 230 km",
       "onEvent": "toggLyrStd",
       "selected": false
     },
-    "wt_area_kml.kmz": {
-      "fnPath": "data/staticLayers/kmls/wt_area_kml.kmz",
-      "fn": "wt_area_kml.kmz",
-      "var_name": "Wind Farms",
-      "onEvent": "toggLyrStd",
-      "selected": false
-    },
-    "wt_point.geojson": {
-      "fnPath": "data/staticLayers/kmls/wt_point.kml",
-      "fn": "wt_point.kml",
-      "var_name": "Wind Turbines",
-      "onEvent": "toggLyrStd",
-      "selected": false
-    },
     "IACounties.geojson": {
-      "fnPath": "data/staticLayers/kmls/IACounties.geojson",
+      "fnPath": "http://s-iihr50.iihr.uiowa.edu/hygis-dev/data/staticLayers/kmls/IACounties.geojson",
       "fn": "IACounties.geojson",
       "var_name": "IA Counties",
       "onEvent": "toggLyrStd",
-      "selected": false
+      "selected": false,
+	  "style":{
+        "fillOpacity": 1,
+        "stroke": true,
+        "color": "black",
+        "fill": true,
+        "fillColor": "green",
+        "weight": 1,
+        "radius":4
+    }
     }
   },
   "map": {
@@ -591,7 +435,7 @@ The **config** file for this demo is given below:
 	"geoSearch": true
   },
   "customBaseMap": {
-    "url": "http://s-iihr50.iihr.uiowa.edu/hydro-analytics.net/ifc_net3_simp.geojson.gz",
+    "url": "http://s-iihr50.iihr.uiowa.edu/hydro-analytics.net/data/staticLayers/kmls/ifc_net3_simp.geojson",
     "colors": {
       "3": "#00e4ff",
       "4": "#00c5ff",
@@ -605,6 +449,7 @@ The **config** file for this demo is given below:
     },
     "name" : "River Network",
     "propoertyName": "h_order"
-  }
+  },
+  "calcMetrics": true
 }
 ```

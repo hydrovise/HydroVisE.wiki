@@ -9,13 +9,13 @@ The **config** file for this example is provided below:
 ```json
 {
   "page":{
-    "title": "HydroVisE - Hydrologic Forecast Visualization Lead Time "
+    "title": "HydroVisE - Hydrologic Forecast Evaluations Lead Time "
   },
   "data_part": {
-    "min_val": 2016,
+    "min_val": 2017,
     "max_val": 2018,
     "step": 1,
-    "initial": 2016
+    "initial": 2017
   },
   "traces": {
     "t1": {
@@ -30,73 +30,15 @@ The **config** file for this example is provided below:
           "comID",
           "yr"
         ],
-        "path_format": "./services/read_usgs.php?sid={0}&yr={1}&par=00060"
+        "path_format": "http://visualriver.net/services/read_usgs.php?sid={0}&yr={1}&par=00060&utc"
       },
       "style": {
         "type": "scattergl",
         "mode": "lines",
         "name": "USGS",
-        "line": {
+		"line": {
           "width": 2,
           "color": "black"
-        }
-      }
-    },
-    "t2": {
-      "prod": "nwm_ifc",
-      "x_name": "dt",
-      "y_name": "Q",
-      "modEnabled": 1,
-      "dynamic": 1,
-      "ensemble": 1,
-      "template": {
-        "var": [
-          "yr",
-          "comID",
-          "sliderState"
-        ],
-        "path_format": "./services/read_noaa_gz.php?path=/noaa_nws/lead_time/{0}_nwm_ifc/{1}/{2}.csv",
-        "argConv": {
-          "var": "sliderState",
-          "arguments": "v",
-          "body": "return ('000' + String(v)).slice(-3);"
-        }
-      },
-      "style": {
-        "type": "scattergl",
-        "mode": "lines",
-        "name": "NWM(IFC)",
-        "line": {
-          "color": "#009900"
-        }
-      }
-    },
-    "t3": {
-      "prod": "nwm_mrms",
-      "x_name": "dt",
-      "y_name": "Q",
-      "modEnabled": 1,
-      "dynamic":  1,
-      "ensemble": 1,
-      "template": {
-        "var": [
-          "yr",
-          "comID",
-          "sliderState"
-        ],
-        "path_format": "./services/read_noaa_gz.php?path=/noaa_nws/lead_time/{0}_nwm_mrms/{1}/{2}.csv",
-        "argConv": {
-          "var": "sliderState",
-          "arguments": "v",
-          "body": "return ('000' + String(v)).slice(-3);"
-        }
-      },
-      "style": {
-        "type": "scattergl",
-        "mode": "lines",
-        "name": "NWM(MRMS)",
-        "line": {
-          "color": "#004c00"
         }
       }
     },
@@ -113,7 +55,7 @@ The **config** file for this example is provided below:
           "comID",
           "sliderState"
         ],
-        "path_format": "./services/read_noaa_gz.php?path=/noaa_nws/lead_time/{0}_hlm_ifc/{1}/{2}.csv",
+        "path_format": "http://visualriver.net/services/read_noaa_gz.php?path=/noaa_nws/lead_time/{0}_hlm_ifc/{1}/{2}.csv",
         "argConv": {
           "var": "sliderState",
           "arguments": "v",
@@ -125,7 +67,7 @@ The **config** file for this example is provided below:
         "mode": "lines",
         "name": "HLM(IFC)",
         "line": {
-          "color": "#0000b2"
+          "color": "#00429d"
         }
       }
     },
@@ -142,7 +84,7 @@ The **config** file for this example is provided below:
           "comID",
           "sliderState"
         ],
-        "path_format": "./services/read_noaa_gz.php?path=/noaa_nws/lead_time/{0}_hlm_mrms/{1}/{2}.csv",
+        "path_format": "http://visualriver.net/services/read_noaa_gz.php?path=/noaa_nws/lead_time/{0}_hlm_mrms/{1}/{2}.csv",
         "argConv": {
           "var": "sliderState",
           "arguments": "v",
@@ -152,9 +94,9 @@ The **config** file for this example is provided below:
       "style": {
         "type": "scattergl",
         "mode": "lines",
-        "name": "MRMS(HLM)",
+        "name": "HLM(MRMS)",
         "line": {
-          "color": "#000066"
+          "color": "red"
         }
       }
     }
@@ -164,6 +106,7 @@ The **config** file for this example is provided below:
     "modMethod": "Q2Stage",
     "modEvnt": "evntQ2Stage",
     "default": "flw",
+	"customEval": "translate_id=true",
     "mod": {
       "default": {
         "button": "Discharge",
@@ -188,7 +131,7 @@ The **config** file for this example is provided below:
     }
   },
     "horizontalGrid": {
-    "filename": "./data/sig_stage_flow_usgs.csv",
+    "filename": "http://localhost:8080/hydrovise/examples/ex2_min/data/flow_categories/sig_stage_flow_usgs.csv",
     "comID": "usgs_id",
     "unit_convert": 0.0283168,
     "style": {
@@ -220,11 +163,24 @@ The **config** file for this example is provided below:
     }
   },
   "mapMarkers": {
-    "fnPath": "lid_usgs.geojson.gz",
+    "fnPath": "http://localhost:8080/hydrovise/examples/ex2/data/gis_data/mapMarkers.geojson",
     "comIDName": "usgs_id",
     "geomType":"point",
+    "disabled_markerAttrs": {
+      "template": {
+        "var": [],
+        "path_format": "./data/metrics.csv"
+      },
+      "comID": "usgs_id"
+    },
     "onEachFeature":{
       "click": "clickFeature"
+    },
+	"style": {
+      "fillColor": "green",
+      "color": "black",
+      "fillOpacity": 1,
+      "radius": 6
     },
     "plotTitle": {
       "template": {
@@ -235,65 +191,21 @@ The **config** file for this example is provided below:
     "tooltip": {
       "template": {
         "var": [
-          "usgs_id",
+          "usgs_name",
           "area"
         ],
-        "format": "USGS id: {0}<br>Area:{1} km<sup>2</sup>"
-      },
-      "format": "",
-      "propertires": [
-        "usgs_id",
-        "area",
-        "metric"
-      ]
+        "format": "<b>USGS Name:</b><br> {0}<br><b>Area: </b>{1} km<sup>2</sup>"
+      }
     },
     "additionalShapes":{
-        "template": {
-          "var": ["comID"],
-          "format": "./services/get_boundary.php?id={0}"
-        }
+      "template": {
+        "var": ["comID"],
+        "format": "http://visualriver.net/services/get_boundary.php?id={0}"
+      }
     }
   },
   "controls": {
-    "markerAttrs": {
-      "v1": {
-        "var_id": "kge",
-        "var_name": "KGE",
-        "onEvent": "selectMetric",
-        "selected": 1
-      },
-      "v3": {
-        "var_id": "cc",
-        "var_name": "Correlation",
-        "onEvent": "selectMetric",
-        "selected": 0
-      },
-      "v4": {
-        "var_id": "nrmse",
-        "var_name": "nRMSE",
-        "onEvent": "selectMetric",
-        "selected": 0
-      },
-      "v5": {
-        "var_id": "mae",
-        "var_name": "nMAE",
-        "onEvent": "selectMetric",
-        "selected": 0
-      }
-    },
     "prod": {
-      "v2": {
-        "var_id": "nwm_ifc",
-        "var_name": "NWM (IFC)",
-        "onEvent": "select_sim_type",
-        "selected": 0
-      },
-      "v3": {
-        "var_id": "nwm_mrms",
-        "var_name": "NWM (MRMS)",
-        "onEvent": "select_sim_type",
-        "selected": 1
-      },
       "v4": {
         "var_id": "hlm_ifc",
         "var_name": "HLM (IFC)",
@@ -335,45 +247,24 @@ The **config** file for this example is provided below:
     }
   },
   "mapLayers": {
-    "v1": {
-      "var_id": "ifc_rvr.geojson",
-      "var_name": "IFC Bridge Sensor",
-      "onEvent": "toggLyrStd",
-      "selected": false
-    },
-    "v2": {
-      "var_id": "eqd_nexrad.kmz",
+    "eqd_nexrad.kmz": {
+      "fnPath": "http://localhost:8080/hydrovise/examples/ex2/data/gis_data/mapLayers/eqd_nexrad.kmz",
+      "fn": "eqd_nexrad.kmz",
       "var_name": "Thiessen Polygon",
       "onEvent": "toggLyrStd",
       "selected": false
     },
-    "v3": {
-      "var_id": "nexrad_150_wgs84.kmz",
+    "nexrad_150_wgs84.kmz": {
+      "fnPath": "http://localhost:8080/hydrovise/examples/ex2/data/gis_data/mapLayers/nexrad_150_wgs84.kmz",
+      "fn": "nexrad_150_wgs84.kmz",
+      "var_name": "NEXRAD 150 km",
+      "onEvent": "toggLyrStd",
+      "selected": false
+    },
+    "nexrad230km.kmz": {
+      "fnPath": "http://localhost:8080/hydrovise/examples/ex2/data/gis_data/mapLayers/nexrad230km.kmz",
+      "fn": "nexrad230km.kmz",
       "var_name": "NEXRAD 230 km",
-      "onEvent": "toggLyrStd",
-      "selected": false
-    },
-    "v4": {
-      "var_id": "nexrad230km.kmz",
-      "var_name": "NEXRAD 230 km",
-      "onEvent": "toggLyrStd",
-      "selected": false
-    },
-    "v5": {
-      "var_id": "wt_area_kml.kmz",
-      "var_name": "Wind Farms",
-      "onEvent": "toggLyrStd",
-      "selected": false
-    },
-    "v6": {
-      "var_id": "wt_point.geojson",
-      "var_name": "Wind Turbines",
-      "onEvent": "toggLyrStd",
-      "selected": false
-    },
-    "v7": {
-      "var_id": "IACounties.geojson",
-      "var_name": "IA Counties",
       "onEvent": "toggLyrStd",
       "selected": false
     }
@@ -450,50 +341,6 @@ The **config** file for this example is provided below:
     "initMD": "-04-01 00:00:00",
     "finalMD": "-12-01 00:00:00"
   },
-  "mapLayers": {
-    "ifc_rvr.geojson": {
-      "fnPath": "data/staticLayers/kmls/ifc_rvr.geojson.gz",
-      "fn": "ifc_rvr.geojson",
-      "var_name": "IFC Bridge Sensor",
-      "onEvent": "toggLyrStd",
-      "selected": false
-    },
-    "eqd_nexrad.kmz": {
-      "fnPath": "data/staticLayers/kmls/eqd_nexrad.kmz",
-      "fn": "eqd_nexrad.kmz",
-      "var_name": "Thiessen Polygon",
-      "onEvent": "toggLyrStd",
-      "selected": false
-    },
-    "nexrad_150_wgs84.kmz": {
-      "fnPath": "data/staticLayers/kmls/nexrad_150_wgs84.kmz",
-      "fn": "nexrad_150_wgs84.kmz",
-      "var_name": "NEXRAD 150 km",
-      "onEvent": "toggLyrStd",
-      "selected": false
-    },
-    "nexrad230km.kmz": {
-      "fnPath": "data/staticLayers/kmls/nexrad230km.kmz",
-      "fn": "nexrad230km.kmz",
-      "var_name": "NEXRAD 230 km",
-      "onEvent": "toggLyrStd",
-      "selected": false
-    },
-    "wt_area.kmz": {
-      "fnPath": "data/staticLayers/kmls/wt_area.kmz",
-      "fn": "wt_area.kmz",
-      "var_name": "Wind Farms",
-      "onEvent": "toggLyrStd",
-      "selected": false
-    },    
-    "IACounties.geojson": {
-      "fnPath": "data/staticLayers/kmls/IACounties.geojson.gz",
-      "fn": "IACounties.geojson",
-      "var_name": "IA Counties",
-      "onEvent": "toggLyrStd",
-      "selected": false
-    }
-  },
   "map": {
     "center": [
       41.9472,
@@ -511,7 +358,7 @@ The **config** file for this example is provided below:
     }
   },
   "customBaseMap": {
-    "url": "data/staticLayers/kmls/ifc_net3_simp.geojson.gz",
+    "url": "http://s-iihr50.iihr.uiowa.edu/hydro-analytics.net/data/staticLayers/kmls/ifc_net3_simp.geojson",
     "colors": {
       "3": "#00e4ff",
       "4": "#00c5ff",
