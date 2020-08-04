@@ -4,7 +4,7 @@ As shown in animation below, user can examine the hydrologic model predictions w
 
 ![Real-time USGS Data Browser](images/UseCaseDemos/lead_time.gif)
 
-[**Live Demo**](http://hydrovise.com/app/?config=examples/ex2/config_lead_time.json)
+[*Live Demo*](http://hydrovise.com/app/?config=examples/ex2/config_lead_time.json)
 
 The **config** file for this example is provided below:
 

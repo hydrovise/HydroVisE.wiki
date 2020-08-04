@@ -2,9 +2,9 @@ Satellite remote sensing techniques have emerged in recent years for observation
 
 Example demo and **config** file for implemented HydroVisE web-app for visualization of field sensor and multiple satellite-based soil moisture products
 
-![Spatio-temporal visualization of field sensor and satellite-based soil moisture products](images/UseCaseDemos/SSMA_HydroVisE.gif)
+![Spatio-temporal visualization of field sensor and satellite-based soil moisture products](images/UseCaseDemos/SSMA_hydrovise.gif)
 
-[**Live Demo**](http://hydrovise.com/app/?config=examples/ex3/config.json)
+[*Live Demo*](http://hydrovise.com/app/?config=examples/ex3/config.json)
 
 Here is the config file used for creating this instance of HydroVisE:
 ```json
