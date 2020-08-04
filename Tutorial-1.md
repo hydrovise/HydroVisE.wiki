@@ -25,7 +25,7 @@ If you open this extension, a window will be shown as below. Choose the folder t
 ## Part 1
 ### Example HydroVisE configuration and deployment
 
-
+[Live Demo](http://hydrovise.com/app/?config=examples/tut1/config.json)
 Let's download [HydroVisE code's Zip file](https://github.com/njadid/HydroVisE/archive/master.zip) and unzip its content to web-server's root location.
 
 Let us start from an example of hydrologic model simulation and performance evaluations. For this example, we have selected Turkey River watershed located in North-East of the state of Iowa. As shown in the figure below, there are 7 USGS streamflow gauges inside this basin.
