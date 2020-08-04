@@ -4,7 +4,7 @@ The objective of this tutorial is to describe basics of HydroVisE data organizat
 
 First, we need a web-server.
 
-Install web server for chrome
+Install web server for chrome or Apache web server
 ---
 
 For this example, we use **Chrome web-server extension** that can be installed from [here](https://chrome.google.com/webstore/detail/web-server-for-chrome/ofhbbkphhbklhfoeikjpcbhemlocgigb?hl=en).
@@ -373,39 +373,117 @@ Define metrices/attributes for color-coding. We have only one product (**prod**)
 
 Add control elements and color palettes for each attribute of interest from **markerAttrs** CSV file using this addition to **controls** in config file.
 ```json
-"controls":{
-  "markerAttrs": {
+"controls": {
+    "markerAttrs": {
       "kge": {
         "var_id": "kge",
         "var_name": "KGE",
         "onEvent": "selectMetric",
         "selected": 1,
         "colorPalette": ["#ffffcc","#ffeda0","#fed976","#feb24c","#fd8d3c","#fc4e2a","#e31a1c","#bd0026","#800026"],
-        "nBins": 11,
+		"classes":[-0.1, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1],
+		"labels":[-0.1, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9],
         "method": "equidistant",
-        "range": [-0.1, 1]
+		"decimals": 2
       },
       "correlationcoefficient": {
         "var_id": "correlationcoefficient",
         "var_name": "Correlation",
         "onEvent": "selectMetric",
         "selected": 0,
-        "colorPalette": ["#003a00", "#20600a", "#438815", "#6cb23e", "#99dc6c", "#fbb9e8", "#f67bcd", "#dd439b", "#af1d6b", "#7a0040"],
-        "nBins": 10,
-        "method": "equidistant",
-        "range" :[-1, 1],
+        "colorPalette": ["#00429d", "#3c8ebc", "#78d9db", "#abffe8", "#d5ffe4", "#ffffe0","#ffffe0", "#ff99ac", "#ff3378", "#e90057", "#be0048", "#93003a"],
+        "classes":[-1, -0.8, -0.6, -0.4, -0.2, 0.0, 0.2, 0.4, 0.6, 0.8, 1],
+		"labels":[-1, -0.8, -0.6, -0.4, -0.2, 0, 0.2, 0.4, 0.6, 0.8],
 		"decimals": 2
+      },
+      "nRMSE": {
+        "var_id": "nRMSE",
+        "var_name": "nRMSE",
+        "onEvent": "selectMetric",
+        "selected": 0,
+        "colorPalette": ["#e2f2fd", "#cae3fc", "#b3d5fb", "#9bc6fa", "#84b7f9", "#6ba2ed", "#5087d5", "#356cbd", "#1b50a5", "#00358d"],
+        "decimals": 3,
+		"classes":[0, 0.0025, 0.005, 0.0075, 0.01, 0.0125, 0.015, 0.0175, 0.025],
+		"labels":[0, 0.0025, 0.005, 0.0075, 0.01, 0.0125, 0.015, 0.0175, 0.02]
+      },
+      "nMAE": {
+        "var_id": "nMAE",
+        "var_name": "nMAE",
+        "onEvent": "selectMetric",
+        "selected": 0,
+        "colorPalette": ["white","orange","red","darkred"],
+        "nBins": 10,
+        "method": "quantiles",
+        "range" :[0, 0.025],
+        "decimals": 3,
+		"classes":[0, 0.0025, 0.005, 0.0075, 0.01, 0.0125, 0.015, 0.0175, 0.025],
+		"labels":[0, 0.0025, 0.005, 0.0075, 0.010, 0.0125, 0.015, 0.0175, 0.020]
+      },
+      "timing": {
+        "var_id": "timing",
+        "var_name": "&#x0394T (hr)",
+        "onEvent": "selectMetric",
+        "selected": 0,
+        "colorPalette": ["#0034c5", "#4e58c1", "#7178cb", "#8f98d7", "#acbae4", "#c9dcf1", "#ffd3bf", "#ffa59e", "#f4777f", "#dd4c65", "#be214d", "#93003a"],
+        "method": "equidistant",
+		"classes":[-12, -10, -8, -6, -4, -2, 0, 2, 4, 6, 8, 10, 12],
+		"labels":[-12, -10, -8, -6, -4, -2, 0, 2, 4, 6, 8, 10]
+      },
+      "ppd": {
+        "var_id": "ppd",
+        "var_name": "Peak Dif Ratio",
+        "onEvent": "selectMetric",
+        "selected": 0,
+        "colorPalette": ["#0034c5", "#4e58c1", "#7178cb", "#8f98d7", "#acbae4", "#c9dcf1", "#ffd3bf", "#ffa59e", "#f4777f", "#dd4c65", "#be214d", "#93003a"],
+        "method": "equidistant",
+		"classes":[-1.2, -1.0, -0.8, -0.6, -0.4, -0.2, 0, 0.2, 0.4, 0.6, 0.8, 1.0, 1.2],
+		"labels":[-1.2, -1.0, -0.8, -0.6, -0.4, -0.2, 0, 0.2, 0.4, 0.6, 0.8, 1.0]
+      },
+      "pt_change_vol": {
+        "var_id": "pt_change_vol",
+        "var_name": "%Vol Dif",
+        "onEvent": "selectMetric",
+        "selected": 0,
+        "colorPalette": ["#b5001f", "#d43725", "#ec5f3c", "#fe8760", "#ffb293", "#ffdac8", "#cee6dc", "#9fcdb9", "#73b394", "#4a996d", "#257e44", "#006310"],
+		"classes":[-120, -100, -80, -60, -40, -20, 0, 20, 40, 60, 80, 100, 120],
+		"labels":[-120, -100, -80, -60, -40, -20, 0, 20, 40, 60, 80, 100]
       }
     },
-    "prod":{
+    "prod": {
       "Q_ol": {
         "var_id": "Q_ol",
         "var_name": "Open loop",
         "onEvent": "select_sim_type",
         "selected": 1
       }
+    },
+    "baseMapType": {
+      "v1": {
+        "var_id": "light_all",
+        "var_name": "Light",
+        "onEvent": "basemap_changer",
+        "selected": 1
+      },
+      "v2": {
+        "var_id": "Dark",
+        "var_name": "Dark",
+        "onEvent": "basemap_changer",
+        "selected": 0
+      },
+      "v3": {
+        "var_id": "Esri Imagery",
+        "var_name": "Esri Imagery",
+        "onEvent": "basemap_changer",
+        "selected": 0
+      },
+      "v4": {
+        "var_id": "Toner",
+        "var_name": "Toner",
+        "onEvent": "basemap_changer",
+        "selected": 0
+      }
     }
-}
+  }
 ```
 
 
@@ -433,15 +511,15 @@ After adding **markerAttrs** file shown above, we can add metric name and value 
 ```json
 "tooltip": {
   "template": {
-    "var": [
-      "usgs_name",
-      "area",
-      "metricName",
-      "metric"
-    ],
-    "format": "<b>USGS Name:</b><br> {0}<br><b>Area: </b>{1} km<sup>2</sup><br><b>{2}:</b> {3} "
+  "var": [
+    "usgs_name",
+    "area",
+    "metricName",
+    "metric"
+  ],
+  "format": "<b>USGS Name:</b><br> {0}<br><b>Area: </b>{1} km<sup>2</sup><br><b>{2}:</b> {3} "
   }
-}
+},
 ```
 ![Tutorial 1 animation](images/tutorial1/after_tooltip.gif)
 
