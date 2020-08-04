@@ -6,7 +6,8 @@ As shown in animation below, user can examine the hydrologic model performance m
 
 ![Satellite-based soil moisture assimilation hydrologic model predictions](images/UseCaseDemos/SSDA.gif)
 
-[Live Demo](http://hydrovise.com/app/?config=examples/ex1/config.json)
+[**Live Demo**](http://hydrovise.com/app/?config=examples/ex1/config.json)
+
 The **config** file for this demo is given below:
 
 

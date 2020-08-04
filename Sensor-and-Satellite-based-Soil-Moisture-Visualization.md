@@ -4,6 +4,8 @@ Example demo and **config** file for implemented HydroVisE web-app for visualiza
 
 ![Spatio-temporal visualization of field sensor and satellite-based soil moisture products](images/UseCaseDemos/SSMA_HydroVisE.gif)
 
+[**Live Demo**](http://hydrovise.com/app/?config=examples/ex3/config.json)
+
 Here is the config file used for creating this instance of HydroVisE:
 ```json
 {
