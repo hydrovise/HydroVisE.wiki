@@ -61,7 +61,9 @@ DOI: [**10.1016/j.envsoft.2020.104853**](https://doi.org/10.1016/j.envsoft.2020.
 ## Acknowledgements
 HydroVisE is developed mainly by Navid Jadidoleslam and Radoslaw Goska at the Iowa Flood Center, University of Iowa.
 
-The project was funded by
+The project was funded by:
+
+
 ![NASA](https://github.com/hydrovise/HydroVisE/wiki/images/fundingsources/NASA_logo.png)
 
 ![IWC](https://github.com/hydrovise/HydroVisE/wiki/images/fundingsources/IWC_logo.png)
