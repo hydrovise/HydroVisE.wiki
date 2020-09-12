@@ -57,5 +57,11 @@ _Reason: HydroVisE configuration plays significant role in relating data to func
 HydroVisE is developed mainly by Navid Jadidoleslam and Radoslaw Goska at the Iowa Flood Center, University of Iowa.
 
 
+## How to cite HydroVisE?
+Jadidoleslam, N., Goska, R., Mantilla, R., Krajewski, W.F., 2020. Hydrovise: A non-proprietary open-source software for hydrologic model and data visualization and evaluation. Environ. Model. Softw. 134, 104853.
+DOI: [**10.1016/j.envsoft.2020.104853**](https://doi.org/10.1016/j.envsoft.2020.104853)
+
+ [**Download PDF**](http://hydrovise.com/Jadidoleslam_et_al_2020_Hydrovise.pdf)
+
 ## License
 Refer to [**Licence**](https://github.com/hydrovise/HydroVisE/blob/master/LICENSE) page for further information and license agreements.
